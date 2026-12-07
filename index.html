@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -243,12 +242,17 @@ textarea.pf{min-height:60px;resize:vertical}
 .good{color:var(--ok)!important}.badc{color:var(--bad)!important}
 .log{font-size:12px;max-height:180px;overflow:auto;background:#F8F7F2;border-radius:12px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
 .log div{padding:2px 0;border-bottom:1px dashed #E3E1D8}
-.sus{margin-top:10px}
-.sus .q{font-size:13px;margin-top:10px;color:var(--t100)}
-.sus .sc{display:flex;gap:4px;margin-top:5px;align-items:center;font-size:11px;color:var(--t60)}
-.sus .sc button{width:34px;height:30px;border-radius:8px;background:#F4F3EE;font-weight:700}
-.sus .sc button.on{background:var(--pri)}
 .note{font-size:12px;color:var(--t60);margin-top:8px;line-height:1.5}
+.qa2{display:block;margin-top:12px}
+.ql{display:block;font-size:13px;color:var(--t100);line-height:1.45;margin-bottom:6px}
+.qs{border-top:1px dashed #E3E1D8;margin-top:12px;padding-top:4px}
+.qs>.ql{margin-top:10px}
+.sc4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sc4 button,.rads button{min-height:40px;border-radius:10px;background:#F4F3EE;font-weight:700;font-size:14px}
+.sc4 button.on,.rads button.on{background:var(--pri)}
+.sc4l{display:flex;justify-content:space-between;font-size:11px;color:var(--t60);margin-top:4px}
+.rads{display:grid;gap:6px}.rads button{font-weight:600;text-align:left;padding:0 12px}
+.modr{margin-top:14px;background:#F8F7F2;border-radius:12px;padding:10px}
 #fab{display:none}
 @media (max-width:820px){
   #panel{position:fixed;inset:auto 0 0 0;height:86%;width:auto;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px #0004;transform:translateY(105%);transition:transform .25s;z-index:100;border:0}
@@ -694,53 +698,75 @@ phone.addEventListener('input',e=>{const el=e.target,m=el.dataset.m;if(!m)return
  else if(m==='q'){S.q=el.value;const p=el.selectionStart;render();const q=$('#qIn');q.focus();q.setSelectionRange(p,p)}
 });
 
-/* ============ UAT: DATA PENGUJIAN ============ */
+/* ============ UAT: PERTANYAAN (dari dokumen Pertanyaan UAT Arusaku TK2) ============ */
+const SCALEQ='Dari skala 1–4, seberapa mudah menyelesaikan tugas ini?';
+const BGQ=['Kamu semester berapa, dan tinggal (ngekos) di daerah mana?','Uang bulananmu kamu kelola sendiri? Kira-kira kamu bayar pakai apa saja (cash, e-wallet, QRIS, m-banking)?','Saat ini, apakah kamu mencatat pengeluaran? Pakai apa? Kalau tidak, kenapa?','Kapan terakhir kali kamu merasa uangmu menipis sebelum akhir bulan? Apa yang terjadi waktu itu?'];
 const TASKS=[
- {id:'T1',t:'Atur anggaran bulanan',d:'Kamu baru pasang Arusaku. Atur anggaran bulan ini sebesar Rp2.000.000.',pre:'fresh',ev:['budget_saved'],k:'Aktivasi tanpa panduan'},
- {id:'T2',t:'Catat lewat widget',d:'Kamu baru makan siang Rp25.000. Catat dari widget di layar utama HP, secepat mungkin.',pre:'budget',start:'phone',ev:['tx_widget'],k:'Waktu catat ≤ 10 detik'},
- {id:'T3',t:'Catat dari screenshot',d:'Kamu baru bayar Gojek Rp18.000 pakai e-wallet. Catat dari screenshot bukti bayarnya.',pre:'budget',ev:['tx_ss_single'],k:'Akurasi & kemudahan OCR'},
- {id:'T4',t:'Catat beberapa sekaligus',d:'Dari screenshot mutasi m-banking, simpan semua transaksi yang belum tercatat.',pre:'some',ev:['tx_ss_multi'],k:'Cegah catat ganda'},
- {id:'T5',t:'Cek sisa jatah',d:'Berapa sisa jatahmu hari ini, dan berapa sisa anggaran bulan ini? Sebutkan ke fasilitator.',pre:'four',ev:[],k:'Visibilitas anggaran'},
- {id:'T6',t:'Perbaiki transaksi',d:'Ada transaksi yang kategorinya salah. Ubah kategorinya, lalu hapus satu transaksi lain.',pre:'four',start:'hist',ev:['tx_delete'],k:'Kontrol data'},
- {id:'T7',t:'Atur pengingat',d:'Nyalakan pengingat catat harian jam 21.00, lalu kirim contoh notifikasi.',pre:'four',ev:['notif_sample'],k:'Retensi kebiasaan'},
- {id:'T8',t:'Baca ringkasan',d:'Cari tahu ke kategori apa uangmu paling banyak keluar minggu ini.',pre:'four',ev:[],k:'Pemahaman ringkasan'},
+ {id:'T1',t:'Atur anggaran bulanan',d:'Kamu baru pasang Arusaku. Atur anggaran bulan ini sebesar Rp2.000.000.',pre:'fresh',ev:['budget_saved'],q:['Dari layar ini, berapa uang yang boleh kamu pakai hari ini?','Menurutmu, jatah harian seperti ini membantu atau terasa mengekang? Kenapa?','Apa ada istilah atau angka yang membingungkan?']},
+ {id:'T2',t:'Catat lewat widget',d:'Kamu baru makan siang Rp25.000. Catat dari widget di layar utama HP, secepat mungkin.',pre:'budget',start:'phone',ev:['tx_widget'],q:['Seberapa cepat proses tadi menurutmu, dibanding cara mencatat yang biasa kamu pakai?','Apakah jumlah kolomnya sudah pas, atau ada yang terlalu banyak atau kurang?','Setelah menyimpan, bagaimana kamu tahu transaksimu sudah tercatat dan sisa jatahmu berubah?','Dalam situasi apa kamu akan memakai widget ini?','Kalau di HP-mu sendiri, kira-kira kamu akan benar-benar memasang widget ini? Kenapa?']},
+ {id:'T3',t:'Catat dari screenshot',d:'Kamu baru bayar Gojek Rp18.000 pakai e-wallet. Catat dari screenshot bukti bayarnya.',pre:'budget',ev:['tx_ss_single'],q:['Apakah kamu merasa perlu mengecek hasil bacaan sebelum menyimpan? Apakah layarnya memudahkan pengecekan itu?','Apa ada yang membuatmu khawatir soal privasi saat mengunggah screenshot m-banking atau e-wallet? Apakah informasi di aplikasi sudah membuatmu tenang?','Kalau nominalnya salah terbaca, apa yang akan kamu lakukan?'],opt:'Opsional – saat layar gagal ditampilkan: Menurutmu, apa yang sedang terjadi? Apa yang akan kamu lakukan setelah ini?'},
+ {id:'T4',t:'Catat beberapa sekaligus',d:'Dari screenshot mutasi m-banking, simpan semua transaksi yang belum tercatat.',pre:'some',ev:['tx_ss_multi'],q:['Apakah kamu sadar ada transaksi yang sudah pernah tercatat? Bagaimana kamu tahu?','Apakah mudah memilih transaksi mana yang mau disimpan?']},
+ {id:'T5',t:'Cek sisa jatah',d:'Berapa sisa jatahmu hari ini, dan berapa sisa anggaran bulan ini? Sebutkan ke fasilitator.',pre:'four',ev:[],q:['Di mana kamu menemukan angka itu? Apakah langsung terlihat?','Apa bedanya jatah hari ini dan sisa anggaran bulan ini menurutmu?']},
+ {id:'T6',t:'Perbaiki transaksi',d:'Ada transaksi yang kategorinya salah. Ubah kategorinya, lalu hapus satu transaksi lain.',pre:'four',start:'hist',ev:['tx_delete'],q:['Apakah informasi di riwayat sudah cukup untuk mengenali setiap transaksi?','Apakah kategori otomatis yang muncul sudah sesuai? Seberapa mudah mengubah dan menghapusnya?']},
+ {id:'T7',t:'Atur pengingat',d:'Nyalakan pengingat catat harian jam 21.00, lalu kirim contoh notifikasi.',pre:'four',ev:['notif_sample'],q:['Apa yang kamu rasakan saat melihat notifikasinya: terbantu, atau malah terganggu?','Seberapa sering kamu ingin menerima pengingat atau notifikasi?']},
+ {id:'T8',t:'Baca ringkasan',d:'Cari tahu ke kategori apa uangmu paling banyak keluar minggu ini.',pre:'four',ev:[],q:['Apakah ringkasannya mudah dibaca?','Apakah ringkasannya membantumu memutuskan pengeluaran ke depan?']},
 ];
-const SUSQ=['Saya rasa saya akan sering menggunakan aplikasi ini.','Aplikasi ini terlalu rumit padahal bisa dibuat lebih sederhana.','Aplikasi ini mudah digunakan.','Saya butuh bantuan orang teknis untuk bisa memakai aplikasi ini.','Fitur-fitur di aplikasi ini terhubung dengan baik.','Ada banyak hal yang tidak konsisten di aplikasi ini.','Kebanyakan orang akan cepat belajar memakai aplikasi ini.','Aplikasi ini merepotkan untuk digunakan.','Saya percaya diri saat memakai aplikasi ini.','Saya perlu belajar banyak hal sebelum bisa memakai aplikasi ini.'];
-const RBASE=()=>({tester:{name:'',code:'',device:'',fac:''},tasks:{},sus:Array(10).fill(0),notes:'',log:[],logs:[],taps:0,started:new Date().toLocaleString('id-ID')});
-let R=Object.assign(RBASE(),ld('aru_uat',{}));
-const saveR=()=>sv('aru_uat',R);
-let running=null,tick;
+const LIK=['Aplikasi ini mudah dipahami tanpa penjelasan.','Mencatat pengeluaran dengan Arusaku lebih cepat daripada cara saya sekarang.','Saya tahu sisa uang yang boleh saya pakai hari ini.','Saya akan memakai Arusaku setiap hari jika sudah tersedia.'];
+const OPENQ=['Bagian mana yang paling membantumu? Kenapa?','Bagian mana yang paling membingungkan? Boleh diceritakan.','Kalau bisa mengubah satu hal, apa yang akan kamu ubah?','Apakah ada yang kurang sehingga kamu belum mau memakainya?',null,'Kira-kira kamu mau merekomendasikannya ke teman kos atau kampus? Kenapa?'];
+const PMF=['Sangat kecewa','Agak kecewa','Biasa saja'];
+
+const RBASE=()=>({user:{name:''},bg:['','','',''],tasks:{},lik:[0,0,0,0],open:['','','','','',''],pmf:'',log:[],logs:[],taps:0,started:new Date().toLocaleString('id-ID')});
+let R=Object.assign(RBASE(),ld('aru_uat2',{}));
+const saveR=()=>sv('aru_uat2',R);
+let running=null;
+const TK=id=>R.tasks[id]||(R.tasks[id]={a:[],scale:0,opt:''});
 
 function emit(ev,data,quiet){
  const ts=new Date().toLocaleTimeString('id-ID');
  if(ev==='tx'){R.logs.push({src:data.src,secs:data.secs,amt:data.amt,cat:data.cat,ts,task:running})}
- if(!quiet||ev==='screen')R.log.unshift(`${ts}  ${ev==='screen'?'→ '+data:ev+(data&&typeof data==='object'?' '+JSON.stringify(data):data?' '+data:'')}`);
- R.log=R.log.slice(0,80);
- if(running){const tk=TASKS.find(t=>t.id===running);if(tk.ev.includes(ev))finishTask('done',true)}
+ R.log.unshift(`${ts}  ${ev==='screen'?'→ '+data:ev+(data&&typeof data==='object'?' '+JSON.stringify(data):data?' '+data:'')}`);
+ R.log=R.log.slice(0,120);
+ if(running){const tk=TASKS.find(t=>t.id===running),r=TK(running);if(tk.ev.includes(ev)&&r.auto==null)r.auto=Math.round((now()-r.t0)/100)/10}
  saveR();if(ev==='gallery'||ev==='notif_perm'||ev==='offline')renderPanel();else renderPanelLive();
 }
-function startTask(id){const tk=TASKS.find(t=>t.id===id);applyPreset(tk.pre);if(tk.start){S.hist=[];go(tk.start)}
- running=id;R.tasks[id]=Object.assign(R.tasks[id]||{},{status:'run',t0:now(),tapsStart:R.taps,dur:null});emit('task_start',id);renderPanel()}
-function finishTask(st,auto){if(!running)return;const r=R.tasks[running];r.status=st;r.dur=Math.round((now()-r.t0)/100)/10;r.taps=R.taps-r.tapsStart;r.auto=!!auto;const id=running;running=null;saveR();emit('task_end',id+' '+st);renderPanel()}
+function startTask(id){const tk=TASKS.find(t=>t.id===id);if(running)stopTask();applyPreset(tk.pre);if(tk.start){S.hist=[];go(tk.start)}
+ running=id;const r=TK(id);Object.assign(r,{t0:now(),dur:null,auto:null,done:false});emit('task_start',id);renderPanel()}
+function stopTask(){if(!running)return;const r=TK(running);r.dur=Math.round((now()-r.t0)/100)/10;r.done=true;const id=running;running=null;saveR();emit('task_end',id);renderPanel()}
 
-/* ============ PANEL ============ */
+/* ============ PANEL (untuk peserta) ============ */
 const panel=$('#panel');
+const QA=(key,label,val,n)=>`<label class="qa2"><span class="ql">${n?`<b>${n}.</b> `:''}${label}</span><textarea class="pf" data-ans="${key}" placeholder="Tulis jawabanmu…">${esc(val||'')}</textarea></label>`;
+const SCALE=(key,val,lo,hi)=>`<div class="sc4" data-sk="${key}">${[1,2,3,4].map(n=>`<button class="${val===n?'on':''}" data-p="scale" data-k="${key}" data-v="${n}" aria-label="${n}">${n}</button>`).join('')}</div><div class="sc4l"><span>1 · ${lo}</span><span>4 · ${hi}</span></div>`;
 function renderPanel(){
- const tr=R.tester,doneN=TASKS.filter(t=>R.tasks[t.id]&&R.tasks[t.id].status&&R.tasks[t.id].status!=='run').length;
- panel.innerHTML=`<header>${LOGO(30)}<div><h1>Panel UAT Arusaku</h1><div class="cap">Bantuan untuk tester &amp; fasilitator</div></div><button class="x" data-p="closePanel" aria-label="Tutup panel">${I('x',18)}</button></header>
+ const doneN=TASKS.filter(t=>R.tasks[t.id]&&R.tasks[t.id].done).length,st=panel.scrollTop;
+ panel.innerHTML=`<header>${LOGO(30)}<div><h1>Uji Coba Arusaku</h1><div class="cap">Isi jawabanmu sambil mencoba aplikasinya</div></div><button class="x" data-p="closePanel" aria-label="Tutup panel">${I('x',18)}</button></header>
  <details class="ps" open><summary>Mulai di sini</summary><div>
-  <p class="note" style="margin-top:0">Prototipe ini berjalan sungguhan: anggaran dan transaksi dihitung otomatis. Semua data hanya tersimpan di browser ini. Tanggal disimulasikan <b>Minggu, 1 November 2026</b>.</p>
-  <div class="grid2"><label><span class="pl">Nama / kode tester</span><input class="pf" data-r="name" value="${esc(tr.name)}" placeholder="mis. R03 – Dinda"></label><label><span class="pl">Perangkat</span><input class="pf" data-r="device" value="${esc(tr.device)}" placeholder="mis. Android, Chrome"></label></div>
-  <label><span class="pl">Fasilitator</span><input class="pf" data-r="fac" value="${esc(tr.fac)}" placeholder="Nama anggota tim"></label>
+  <p class="note" style="margin-top:0">Terima kasih sudah mau mencoba! Yang diuji adalah aplikasinya, bukan kamu, jadi tidak ada jawaban benar atau salah. Ceritakan saja apa yang kamu pikirkan selama mencoba.</p>
+  <label><span class="pl">Nama</span><input class="pf" data-u="name" value="${esc(R.user.name)}" placeholder="Nama kamu" autocomplete="off"></label>
+  <span class="pl" style="margin-top:14px">Sebelum mulai</span>
+  ${BGQ.map((q,i)=>QA('bg.'+i,q,R.bg[i],i+1)).join('')}
  </div></details>
- <details class="ps" open><summary>Skenario tugas <span class="cap" style="font-weight:600">${doneN}/${TASKS.length} selesai</span></summary><div>
-  <p class="note" style="margin-top:0">Tekan <b>Mulai</b>: prototipe otomatis disiapkan ke kondisi awal tugas dan timer berjalan. Beberapa tugas selesai otomatis saat tester berhasil.</p>
-  ${TASKS.map((t,i)=>{const r=R.tasks[t.id]||{},st=r.status;return `<div class="task ${st==='run'?'run':st==='done'?'done':st==='fail'?'fail':st==='help'?'help':''}"><div class="tt"><span class="no">${st==='done'?'✓':st==='fail'?'✕':i+1}</span><div class="sp"><h4>${t.t}</h4><p>${t.d}</p><div class="meta">Yang diuji: ${t.k}${t.ev.length?' · selesai otomatis':' · fasilitator yang menandai'}</div>
-  ${r.dur!=null&&st!=='run'?`<div class="meta"><b>${st==='done'?'Berhasil':st==='help'?'Berhasil dengan bantuan':'Gagal / menyerah'}</b> · ${r.dur} dtk · ${r.taps} ketukan${r.auto?' · terdeteksi otomatis':''}</div>`:''}</div></div>
-  <div class="acts">${st==='run'?`<button class="pb g" data-p="fin" data-v="done">Berhasil</button><button class="pb" data-p="fin" data-v="help">Dibantu</button><button class="pb r" data-p="fin" data-v="fail">Gagal</button>`:`<button class="pb ${st?'':'y'}" data-p="start" data-v="${t.id}" ${running?'disabled style="opacity:.4"':''}>${st?'Ulangi':'Mulai'}</button>`}</div>
-  ${st&&st!=='run'?`<textarea class="pf" style="margin-top:8px" data-tn="${t.id}" placeholder="Catatan: jawaban verbal tester (kemudahan, kebingungan, komentar)…">${esc(r.note||'')}</textarea>`:''}</div>`}).join('')}
+ <details class="ps" open><summary>Tugas <span class="cap" style="font-weight:600">${doneN}/${TASKS.length}</span></summary><div>
+  <p class="note" style="margin-top:0">Tekan <b>Mulai tugas</b>, lalu kerjakan di HP sebelah. Kalau sudah, tekan <b>Sudah selesai</b> dan jawab pertanyaannya.</p>
+  ${TASKS.map((t,i)=>{const r=R.tasks[t.id]||{},run=running===t.id,show=run||r.done;return `<div class="task ${run?'run':r.done?'done':''}"><div class="tt"><span class="no">${r.done?'✓':i+1}</span><div class="sp"><h4>${t.t}</h4><p>${t.d}</p></div></div>
+  <div class="acts">${run?`<button class="pb d" data-p="stop">Sudah selesai</button>`:`<button class="pb ${r.done?'':'y'}" data-p="start" data-v="${t.id}">${r.done?'Ulangi tugas':'Mulai tugas'}</button>`}</div>
+  ${show?`<div class="qs"><span class="ql"><b>1.</b> ${SCALEQ}</span>${SCALE('scale.'+t.id,r.scale,'Sangat sulit','Sangat mudah')}
+   ${t.q.map((q,j)=>QA(`t.${t.id}.${j}`,q,(r.a||[])[j],j+2)).join('')}
+   ${t.opt?`<div class="modr"><span class="cap">Untuk fasilitator: tampilkan layar gagal</span><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="pb" data-p="jumpTo" data-v="ssFail">Gagal Membaca</button><button class="pb" data-p="jumpTo" data-v="galDenied">Izin Galeri Ditolak</button></div></div>${QA('opt.'+t.id,t.opt,r.opt)}`:''}
+  </div>`:''}</div>`}).join('')}
  </div></details>
- <details class="ps" ${running?'':'open'}><summary>Kontrol prototipe</summary><div>
+ <details class="ps" open><summary>Setelah semua tugas</summary><div>
+  <p class="note" style="margin-top:0">Seberapa setuju kamu? 1 = sangat tidak setuju, 4 = sangat setuju.</p>
+  ${LIK.map((q,i)=>`<span class="ql" style="margin-top:12px"><b>${i+1}.</b> ${q}</span>${SCALE('lik.'+i,R.lik[i],'Sangat tidak setuju','Sangat setuju')}`).join('')}
+  <span class="pl" style="margin-top:18px">Pertanyaan terbuka</span>
+  ${OPENQ.map((q,i)=>q?QA('open.'+i,q,R.open[i],i+1):`<div class="qa2"><span class="ql"><b>${i+1}.</b> Kalau Arusaku tidak ada, bagaimana perasaanmu?</span><div class="rads">${PMF.map(o=>`<button class="${R.pmf===o?'on':''}" data-p="pmf" data-v="${o}">${o}</button>`).join('')}</div></div>`).join('')}
+ </div></details>
+ <details class="ps" open><summary>Kirim jawaban</summary><div>
+  <p class="note" style="margin-top:0">Jawabanmu tersimpan otomatis di browser ini. Setelah selesai, unduh atau salin, lalu berikan ke fasilitator.</p>
+  <div class="grid2"><button class="pb y" data-p="csv">Unduh CSV</button><button class="pb" data-p="copy">${I('copy',16)} Salin jawaban</button>${FEEDBACK_FORM_URL.startsWith('https://')?`<a class="pb g" href="${esc(FEEDBACK_FORM_URL)}" target="_blank" rel="noopener">Buka form feedback</a>`:''}</div>
+  <div id="pmsg" class="note"></div>
+ </div></details>
+ <details class="ps"><summary>Khusus fasilitator</summary><div>
   <span class="pl" style="margin-top:0">Reset / lompat ke kondisi</span>
   <div style="display:grid;gap:6px">${Object.entries(PRESETS).map(([k,p])=>`<button class="pb ${k==='fresh'?'d':''}" style="justify-content:flex-start" data-p="preset" data-v="${k}">${k==='fresh'?I('sync',16)+' Reset total · ':''}${p.l}</button>`).join('')}</div>
   <div class="grid2" style="margin-top:8px"><button class="pb" data-p="phone">${I('mobile',16)} Layar utama HP</button><button class="pb" data-p="undo">${I('back',16)} Kembali 1 layar</button></div>
@@ -751,48 +777,39 @@ function renderPanel(){
    <div class="row"><span class="sp">Izin notifikasi: <b>${S.notif.perm==='ok'?'diizinkan':S.notif.perm==='no'?'ditolak':'belum ditanya'}</b></span><button class="pb" data-p="notifReset">Tanya ulang</button></div>
   </div>
   <label><span class="pl">Lompat ke layar</span><select class="pf" data-p2="jump"><option value="">Pilih layar…</option>${Object.entries(SCR_NAMES).filter(([k])=>!['ssProc','ssResult','ssMulti','edit'].includes(k)).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
-  <div class="row" style="margin-top:12px"><button class="pb" data-p="hidePanel">Sembunyikan panel (mode presentasi)</button></div>
- </div></details>
- <details class="ps"><summary>Metrik langsung</summary><div id="live"></div></details>
- <details class="ps"><summary>Kuesioner SUS (akhir sesi)</summary><div>
-  <p class="note" style="margin-top:0">Isi oleh tester setelah semua tugas. 1 = sangat tidak setuju, 5 = sangat setuju. Target PRD: skor ≥ 68.</p>
-  <div class="sus">${SUSQ.map((q,i)=>`<div class="q">${i+1}. ${q}</div><div class="sc">${[1,2,3,4,5].map(n=>`<button class="${R.sus[i]===n?'on':''}" data-p="sus" data-i="${i}" data-v="${n}">${n}</button>`).join('')}</div>`).join('')}</div>
-  <div id="susScore" style="margin-top:12px"></div>
-  <label><span class="pl">Kesan umum &amp; saran tester</span><textarea class="pf" data-r2="notes" placeholder="Apa yang paling membantu? Apa yang membingungkan?">${esc(R.notes)}</textarea></label>
- </div></details>
- <details class="ps" open><summary>Simpan hasil</summary><div>
-  <p class="note" style="margin-top:0">Hasil tersimpan otomatis di browser ini. Setelah sesi selesai, unduh atau salin lalu kirim ke tim.</p>
-  <div class="grid2"><button class="pb y" data-p="csv">Unduh CSV</button><button class="pb" data-p="json">Unduh JSON</button><button class="pb" data-p="copy">${I('copy',16)} Salin ringkasan</button>${FEEDBACK_FORM_URL.startsWith('https://')?`<a class="pb g" href="${esc(FEEDBACK_FORM_URL)}" target="_blank" rel="noopener">Buka form feedback</a>`:''}</div>
-  <div id="pmsg" class="note"></div>
-  <button class="pb r" style="margin-top:10px;width:100%" data-p="newSession">Sesi tester baru (hapus hasil di browser ini)</button>
+  <span class="pl">Catatan otomatis</span><div id="live"></div>
+  <div class="grid2" style="margin-top:10px"><button class="pb" data-p="json">Unduh JSON lengkap</button><button class="pb" data-p="hidePanel">Sembunyikan panel</button></div>
+  <button class="pb r" style="margin-top:10px;width:100%" data-p="newSession">Peserta baru (hapus jawaban di browser ini)</button>
  </div></details>`;
- renderPanelLive();
+ panel.scrollTop=st;renderPanelLive();
 }
 function renderPanelLive(){
- const live=$('#live');if(live){const L=R.logs,ts=L.filter(l=>l.secs!=null).map(l=>l.secs).sort((a,b)=>a-b),med=ts.length?ts[Math.floor((ts.length-1)/2)]:null,wid=L.filter(l=>l.src==='widget').length;
-  live.innerHTML=`<div class="kpi"><div><small>Median waktu catat</small><b class="${med==null?'':med<=10?'good':'badc'}">${med==null?'–':med+' dtk'}</b><small>target ≤ 10 dtk</small></div><div><small>Transaksi lewat widget</small><b class="${L.length?(wid/L.length>=.6?'good':'badc'):''}">${L.length?Math.round(wid/L.length*100)+'%':'–'}</b><small>target ≥ 60%</small></div><div><small>Transaksi dicatat</small><b>${L.length}</b><small>widget ${wid} · manual ${L.filter(l=>l.src==='manual').length} · screenshot ${L.filter(l=>l.src==='ss').length}</small></div><div><small>Total ketukan</small><b>${R.taps}</b><small>di dalam prototipe</small></div></div>
-  <span class="pl">Riwayat catat</span><div class="log">${L.length?L.slice().reverse().map(l=>`<div>${l.ts} · ${l.src} · ${rp(l.amt)} · ${l.secs!=null?l.secs+' dtk':'–'}${l.task?' · '+l.task:''}</div>`).join(''):'Belum ada.'}</div>
-  <span class="pl">Log aktivitas</span><div class="log">${R.log.map(x=>`<div>${esc(x)}</div>`).join('')||'Belum ada.'}</div>`}
- const sc=$('#susScore');if(sc){const s=susScore();sc.innerHTML=s==null?`<span class="note">Skor muncul setelah 10 pertanyaan terisi (${R.sus.filter(Boolean).length}/10).</span>`:`<div class="kpi"><div><small>Skor SUS</small><b class="${s>=68?'good':'badc'}">${s}</b><small>${s>=80.3?'Sangat baik':s>=68?'Di atas rata-rata':s>=51?'Di bawah rata-rata':'Perlu perbaikan besar'}</small></div></div>`}
+ const live=$('#live');if(live){const L=R.logs;
+  live.innerHTML=`<div class="log">${TASKS.map(t=>{const r=R.tasks[t.id];return `<div>${t.id} · ${r&&r.dur!=null?r.dur+' dtk':'–'}${r&&r.auto!=null?' · tujuan tercapai di '+r.auto+' dtk':''}</div>`}).join('')}</div>
+  <div class="log">${L.length?L.slice().reverse().map(l=>`<div>${l.ts} · ${l.src} · ${rp(l.amt)} · ${l.secs!=null?l.secs+' dtk':'–'}${l.task?' · '+l.task:''}</div>`).join(''):'Belum ada transaksi.'}</div>`}
  const tb=$('#taskbar');if(running){const t=TASKS.find(x=>x.id===running),sec=Math.floor((now()-R.tasks[running].t0)/1000);const was=tb.classList.contains('on'),ex=tb.classList.contains('exp');tb.className='on'+(ex?' exp':'');tb.innerHTML=`<span><b>${t.id} · ${t.t}</b><span class="ds"><br>${t.d}</span></span><span class="tm">${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}</span>`;if(!was)fit()}else if(tb.className){tb.className='';fit()}
 }
-const susScore=()=>R.sus.every(Boolean)?R.sus.reduce((a,v,i)=>a+(i%2===0?v-1:5-v),0)*2.5:null;
 setInterval(()=>{if(running)renderPanelLive()},1000);
 
-function toCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',t=R.tester,rows=[['tester','perangkat','fasilitator','tugas','judul','status','durasi_detik','ketukan','catatan']];
- TASKS.forEach(k=>{const r=R.tasks[k.id]||{};rows.push([t.name,t.device,t.fac,k.id,k.t,r.status||'belum',r.dur??'',r.taps??'',r.note||''])});
- rows.push([]);rows.push(['tester','waktu','sumber','nominal','kategori','detik_catat','tugas']);R.logs.forEach(l=>rows.push([t.name,l.ts,l.src,l.amt,l.cat,l.secs??'',l.task||'']));
- rows.push([]);rows.push(['tester','skor_SUS',...SUSQ.map((_,i)=>'SUS'+(i+1)),'kesan_umum']);rows.push([t.name,susScore()??'',...R.sus,R.notes]);
- return rows.map(r=>r.map(q).join(',')).join('\n')}
-function summaryText(){const t=R.tester;return `UAT Arusaku · ${t.name||'tanpa nama'} · ${t.device||'-'} · fasilitator ${t.fac||'-'}\n`+TASKS.map(k=>{const r=R.tasks[k.id]||{};return `${k.id} ${k.t}: ${r.status?{done:'berhasil',help:'dibantu',fail:'gagal',run:'berjalan'}[r.status]:'belum'}${r.dur!=null?` (${r.dur} dtk, ${r.taps} ketukan)`:''}${r.note?' – '+r.note:''}`}).join('\n')+`\nSUS: ${susScore()??'belum lengkap'}\nCatatan: ${R.notes||'-'}`}
-async function saveFile(name,data){const msg=$('#pmsg');try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data});msg.textContent='Berkas disimpan.';return}}}catch(e){msg.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':'Unduhan tidak tersedia di sini, pakai “Salin ringkasan”.';return}
- try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='Berkas diunduh.'}catch(e){msg.textContent='Unduhan tidak tersedia, pakai “Salin ringkasan”.'}}
-const fname=ext=>`UAT_Arusaku_${(R.tester.name||'tester').replace(/[^\w-]+/g,'_')}.${ext}`;
+function rowsAll(){const rows=[],n=R.user.name;
+ BGQ.forEach((q,i)=>rows.push(['Sebelum tes','',q,R.bg[i]]));
+ TASKS.forEach(t=>{const r=R.tasks[t.id]||{};rows.push([t.id+' '+t.t,'durasi (detik)','',r.dur??'']);rows.push([t.id+' '+t.t,'',SCALEQ,r.scale||'']);t.q.forEach((q,j)=>rows.push([t.id+' '+t.t,'',q,(r.a||[])[j]||'']));if(t.opt)rows.push([t.id+' '+t.t,'',t.opt,r.opt||''])});
+ LIK.forEach((q,i)=>rows.push(['Setelah tes','skala 1–4',q,R.lik[i]||'']));
+ OPENQ.forEach((q,i)=>rows.push(['Setelah tes','',q||'Kalau Arusaku tidak ada, bagaimana perasaanmu?',q?R.open[i]:R.pmf]));
+ return rows.map(r=>[n,...r])}
+function toCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return [['nama','bagian','keterangan','pertanyaan','jawaban'],...rowsAll()].map(r=>r.map(q).join(',')).join('\n')}
+function summaryText(){let cur='',out=`Jawaban UAT Arusaku · ${R.user.name||'tanpa nama'}\n`;rowsAll().forEach(([,sec,ket,q,a])=>{if(sec!==cur){cur=sec;out+=`\n[${sec}]\n`}out+=ket&&!q?`${ket}: ${a||'-'}\n`:`- ${q}\n  ${a||'-'}\n`});return out}
+async function saveFile(name,data){const msg=$('#pmsg');try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data});msg.textContent='Berkas disimpan.';return}}}catch(e){msg.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':'Unduhan tidak tersedia di sini, pakai “Salin jawaban”.';return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='Berkas diunduh.'}catch(e){msg.textContent='Unduhan tidak tersedia, pakai “Salin jawaban”.'}}
+const fname=ext=>`UAT_Arusaku_${(R.user.name||'peserta').replace(/[^\w-]+/g,'_')}.${ext}`;
 let wipeArm=false;
 const PA={
  closePanel:()=>(panel.classList.remove('open'),document.body.classList.remove('pop')),
  start:v=>{startTask(v);if(innerWidth<=820)(panel.classList.remove('open'),document.body.classList.remove('pop'))},
- fin:v=>finishTask(v),
+ stop:()=>stopTask(),
+ scale:(v,el)=>{const [k,i]=el.dataset.k.split('.');if(k==='scale')TK(i).scale=+v;else R.lik[+i]=+v;saveR();el.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el))},
+ pmf:(v,el)=>{R.pmf=v;saveR();el.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el))},
+ jumpTo:v=>{S.hist=[];S.scr='home';S.d={};go(v)},
  preset:v=>{applyPreset(v);renderPanel()},
  phone:()=>{if(!S.budget)applyPreset('budget');S.hist=[];go('phone')},
  undo:()=>back(),
@@ -800,15 +817,21 @@ const PA={
  galReset:()=>{S.gallery=null;S.ssSeen=false;save();renderPanel();render()},
  notifReset:()=>{S.notif.perm=null;save();renderPanel();render()},
  hidePanel:()=>{document.body.classList.add('nopanel');fit()},
- sus:(v,el)=>{R.sus[+el.dataset.i]=+v;saveR();renderPanel()},
  csv:()=>saveFile(fname('csv'),toCSV()),
- json:()=>saveFile(fname('json'),JSON.stringify({tester:R.tester,tasks:R.tasks,sus:R.sus,susScore:susScore(),notes:R.notes,transactions:R.logs,log:R.log},null,2)),
- copy:async()=>{const m=$('#pmsg');try{await navigator.clipboard.writeText(summaryText()+'\n\n'+toCSV());m.textContent='Ringkasan + CSV tersalin. Tempel ke chat tim atau form.'}catch(e){m.innerHTML='Salin manual dari kotak ini:<textarea class="pf" style="min-height:140px;margin-top:6px">'+esc(summaryText())+'</textarea>'}},
- newSession:(v,el)=>{if(!wipeArm){wipeArm=true;el.textContent='Yakin? Ketuk sekali lagi untuk menghapus';setTimeout(()=>{wipeArm=false;if(el.isConnected)el.textContent='Sesi tester baru (hapus hasil di browser ini)'},4000);return}wipeArm=false;running=null;R=RBASE();saveR();applyPreset('fresh');renderPanel()}
+ json:()=>saveFile(fname('json'),JSON.stringify({user:R.user,sebelum:R.bg,tugas:R.tasks,likert:R.lik,terbuka:R.open,perasaan:R.pmf,transaksi:R.logs,log:R.log},null,2)),
+ copy:async()=>{const m=$('#pmsg'),txt=summaryText();try{await navigator.clipboard.writeText(txt);m.textContent='Jawaban tersalin. Tempel ke chat fasilitator atau form.'}catch(e){m.innerHTML='Salin manual dari kotak ini:<textarea class="pf" style="min-height:160px;margin-top:6px">'+esc(txt)+'</textarea>'}},
+ newSession:(v,el)=>{if(!wipeArm){wipeArm=true;el.textContent='Yakin? Ketuk sekali lagi untuk menghapus';setTimeout(()=>{wipeArm=false;if(el.isConnected)el.textContent='Peserta baru (hapus jawaban di browser ini)'},4000);return}wipeArm=false;running=null;R=RBASE();saveR();applyPreset('fresh');renderPanel();panel.scrollTop=0}
 };
 panel.addEventListener('click',e=>{const el=e.target.closest('[data-p]');if(!el||el.disabled)return;const f=PA[el.dataset.p];if(f)f(el.dataset.v,el)});
 panel.addEventListener('change',e=>{const el=e.target;if(el.dataset.p2==='jump'&&el.value){const v=el.value;if(!S.budget&&!['welcome','budgetSet'].includes(v))applyPreset('budget');S.hist=[];S.d={};go(v);el.value=''}});
-panel.addEventListener('input',e=>{const el=e.target;if(el.dataset.r){R.tester[el.dataset.r]=el.value;saveR()}if(el.dataset.r2){R.notes=el.value;saveR()}if(el.dataset.tn){R.tasks[el.dataset.tn].note=el.value;saveR()}});
+panel.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.u){R.user[el.dataset.u]=el.value;saveR();return}
+ const k=el.dataset.ans;if(!k)return;const p=k.split('.');
+ if(p[0]==='bg')R.bg[+p[1]]=el.value;
+ else if(p[0]==='open')R.open[+p[1]]=el.value;
+ else if(p[0]==='opt')TK(p[1]).opt=el.value;
+ else if(p[0]==='t'){const r=TK(p[1]);(r.a||(r.a=[]))[+p[2]]=el.value}
+ saveR()});
 $('#fab').addEventListener('click',()=>{if(document.body.classList.contains('nopanel')){document.body.classList.remove('nopanel');fit()}else (panel.classList.add('open'),document.body.classList.add('pop'))});
 
 /* ============ SKALA BINGKAI HP ============ */
