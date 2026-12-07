@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -235,9 +236,6 @@ textarea.pf{min-height:60px;resize:vertical}
 .task p{margin:4px 0 0;font-size:13px}
 .task .meta{font-size:12px;color:var(--t60);margin-top:6px}
 .task .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.seq{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;align-items:center}
-.seq button{width:30px;height:30px;border-radius:8px;background:#F4F3EE;font-weight:700;font-size:13px}
-.seq button.on{background:var(--pri)}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kpi div{background:#F8F7F2;border-radius:12px;padding:10px}
 .kpi b{display:block;font-size:20px;color:var(--t100)}
@@ -740,7 +738,7 @@ function renderPanel(){
   ${TASKS.map((t,i)=>{const r=R.tasks[t.id]||{},st=r.status;return `<div class="task ${st==='run'?'run':st==='done'?'done':st==='fail'?'fail':st==='help'?'help':''}"><div class="tt"><span class="no">${st==='done'?'✓':st==='fail'?'✕':i+1}</span><div class="sp"><h4>${t.t}</h4><p>${t.d}</p><div class="meta">Yang diuji: ${t.k}${t.ev.length?' · selesai otomatis':' · fasilitator yang menandai'}</div>
   ${r.dur!=null&&st!=='run'?`<div class="meta"><b>${st==='done'?'Berhasil':st==='help'?'Berhasil dengan bantuan':'Gagal / menyerah'}</b> · ${r.dur} dtk · ${r.taps} ketukan${r.auto?' · terdeteksi otomatis':''}</div>`:''}</div></div>
   <div class="acts">${st==='run'?`<button class="pb g" data-p="fin" data-v="done">Berhasil</button><button class="pb" data-p="fin" data-v="help">Dibantu</button><button class="pb r" data-p="fin" data-v="fail">Gagal</button>`:`<button class="pb ${st?'':'y'}" data-p="start" data-v="${t.id}" ${running?'disabled style="opacity:.4"':''}>${st?'Ulangi':'Mulai'}</button>`}</div>
-  ${st&&st!=='run'?`<div class="seq"><span class="cap" style="margin-right:4px">Seberapa mudah? (1 sulit – 7 mudah)</span>${[1,2,3,4,5,6,7].map(n=>`<button class="${r.seq===n?'on':''}" data-p="seq" data-t="${t.id}" data-v="${n}">${n}</button>`).join('')}</div><textarea class="pf" style="margin-top:8px" data-tn="${t.id}" placeholder="Catatan: kebingungan, komentar tester…">${esc(r.note||'')}</textarea>`:''}</div>`}).join('')}
+  ${st&&st!=='run'?`<textarea class="pf" style="margin-top:8px" data-tn="${t.id}" placeholder="Catatan: jawaban verbal tester (kemudahan, kebingungan, komentar)…">${esc(r.note||'')}</textarea>`:''}</div>`}).join('')}
  </div></details>
  <details class="ps" ${running?'':'open'}><summary>Kontrol prototipe</summary><div>
   <span class="pl" style="margin-top:0">Reset / lompat ke kondisi</span>
@@ -781,12 +779,12 @@ function renderPanelLive(){
 const susScore=()=>R.sus.every(Boolean)?R.sus.reduce((a,v,i)=>a+(i%2===0?v-1:5-v),0)*2.5:null;
 setInterval(()=>{if(running)renderPanelLive()},1000);
 
-function toCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',t=R.tester,rows=[['tester','perangkat','fasilitator','tugas','judul','status','durasi_detik','ketukan','seq_1_7','catatan']];
- TASKS.forEach(k=>{const r=R.tasks[k.id]||{};rows.push([t.name,t.device,t.fac,k.id,k.t,r.status||'belum',r.dur??'',r.taps??'',r.seq??'',r.note||''])});
+function toCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',t=R.tester,rows=[['tester','perangkat','fasilitator','tugas','judul','status','durasi_detik','ketukan','catatan']];
+ TASKS.forEach(k=>{const r=R.tasks[k.id]||{};rows.push([t.name,t.device,t.fac,k.id,k.t,r.status||'belum',r.dur??'',r.taps??'',r.note||''])});
  rows.push([]);rows.push(['tester','waktu','sumber','nominal','kategori','detik_catat','tugas']);R.logs.forEach(l=>rows.push([t.name,l.ts,l.src,l.amt,l.cat,l.secs??'',l.task||'']));
  rows.push([]);rows.push(['tester','skor_SUS',...SUSQ.map((_,i)=>'SUS'+(i+1)),'kesan_umum']);rows.push([t.name,susScore()??'',...R.sus,R.notes]);
  return rows.map(r=>r.map(q).join(',')).join('\n')}
-function summaryText(){const t=R.tester;return `UAT Arusaku · ${t.name||'tanpa nama'} · ${t.device||'-'} · fasilitator ${t.fac||'-'}\n`+TASKS.map(k=>{const r=R.tasks[k.id]||{};return `${k.id} ${k.t}: ${r.status?{done:'berhasil',help:'dibantu',fail:'gagal',run:'berjalan'}[r.status]:'belum'}${r.dur!=null?` (${r.dur} dtk, ${r.taps} ketukan${r.seq?`, SEQ ${r.seq}/7`:''})`:''}${r.note?' – '+r.note:''}`}).join('\n')+`\nSUS: ${susScore()??'belum lengkap'}\nCatatan: ${R.notes||'-'}`}
+function summaryText(){const t=R.tester;return `UAT Arusaku · ${t.name||'tanpa nama'} · ${t.device||'-'} · fasilitator ${t.fac||'-'}\n`+TASKS.map(k=>{const r=R.tasks[k.id]||{};return `${k.id} ${k.t}: ${r.status?{done:'berhasil',help:'dibantu',fail:'gagal',run:'berjalan'}[r.status]:'belum'}${r.dur!=null?` (${r.dur} dtk, ${r.taps} ketukan)`:''}${r.note?' – '+r.note:''}`}).join('\n')+`\nSUS: ${susScore()??'belum lengkap'}\nCatatan: ${R.notes||'-'}`}
 async function saveFile(name,data){const msg=$('#pmsg');try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data});msg.textContent='Berkas disimpan.';return}}}catch(e){msg.textContent=e&&e.code==='declined'?'Unduhan dibatalkan.':'Unduhan tidak tersedia di sini, pakai “Salin ringkasan”.';return}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='Berkas diunduh.'}catch(e){msg.textContent='Unduhan tidak tersedia, pakai “Salin ringkasan”.'}}
 const fname=ext=>`UAT_Arusaku_${(R.tester.name||'tester').replace(/[^\w-]+/g,'_')}.${ext}`;
@@ -795,7 +793,6 @@ const PA={
  closePanel:()=>(panel.classList.remove('open'),document.body.classList.remove('pop')),
  start:v=>{startTask(v);if(innerWidth<=820)(panel.classList.remove('open'),document.body.classList.remove('pop'))},
  fin:v=>finishTask(v),
- seq:(v,el)=>{R.tasks[el.dataset.t].seq=+v;saveR();renderPanel()},
  preset:v=>{applyPreset(v);renderPanel()},
  phone:()=>{if(!S.budget)applyPreset('budget');S.hist=[];go('phone')},
  undo:()=>back(),
