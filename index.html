@@ -827,7 +827,7 @@ function renderPanel(){
  </div></details>
  <details class="ps" open><summary>Tugas <span class="cap" style="font-weight:600">${doneN}/${TASKS.length}</span></summary><div>
   <p class="note" style="margin-top:0">Tekan <b>Mulai tugas</b>, lalu kerjakan di HP sebelah. Kalau sudah, tekan <b>Sudah selesai</b> dan jawab pertanyaannya.</p>
-  ${TASKS.map((t,i)=>{const r=R.tasks[t.id]||{},run=running===t.id,show=run||r.done;return `<div class="task ${run?'run':r.done?'done':''}"><div class="tt"><span class="no">${r.done?'✓':i+1}</span><div class="sp"><h4>${t.t}</h4><p>${t.d}</p></div></div>
+  ${TASKS.map((t,i)=>{const r=R.tasks[t.id]||{},run=running===t.id,show=r.done&&!run;return `<div class="task ${run?'run':r.done?'done':''}"><div class="tt"><span class="no">${r.done?'✓':i+1}</span><div class="sp"><h4>${t.t}</h4><p>${t.d}</p></div></div>
   <div class="acts">${run?`<button class="pb d" data-p="stop">Sudah selesai</button>`:`<button class="pb ${r.done?'':'y'}" data-p="start" data-v="${t.id}">${r.done?'Ulangi tugas':'Mulai tugas'}</button>`}</div>
   ${show?`<div class="qs"><span class="ql"><b>1.</b> ${SCALEQ}</span>${SCALE('scale.'+t.id,r.scale,'Sangat sulit','Sangat mudah')}
    ${t.q.map((q,j)=>QA(`t.${t.id}.${j}`,q,(r.a||[])[j],j+2)).join('')}
