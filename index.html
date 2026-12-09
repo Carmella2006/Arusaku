@@ -88,7 +88,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .errt{color:var(--bad);font-size:12px;margin-top:6px;font-weight:500}
 .warnt{color:var(--t80);font-size:12px;margin-top:6px;font-weight:500;display:flex;gap:6px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--t20);background:#fff;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500}
+.chip{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--t20);background:#fff;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
 .chip.on{background:var(--pri);border-color:var(--pri)}
 .info{border:1.5px solid var(--orange);background:var(--grad);border-radius:16px;padding:14px;display:flex;gap:10px;font-size:13px;color:var(--t80);line-height:19px}
 .info svg{flex:none;color:var(--orange)}
@@ -103,6 +103,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--green);min-width:10px}
 .bar.y{background:var(--grad)}.bar.y i{background:var(--orange)}
 .bar.r i{background:var(--bad)}
+.pg{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:18px;background:#fff;border:1px solid var(--t20);box-shadow:0 4px 12px #F9CC3A40;font-size:14px;font-weight:500;color:var(--t100)}
+.dsr{font-size:12px;line-height:18px;color:var(--t80);margin-top:12px}
+.tx .ed{color:var(--t60);margin-left:10px;display:grid;place-items:center}
 .bar.g{background:#fff}.bar.g i{background:var(--green)}
 /* Wave 2: lencana bergerigi */
 .bdg{width:136px;height:136px;position:relative;display:grid;place-items:center;margin:0 auto}
@@ -132,7 +135,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .ico.s{width:40px;height:40px;background:var(--grad)}
 .sech{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px}
 .sech button{color:var(--ok);font-size:13px;font-weight:500}
-.empty{border:1.5px dashed var(--sec);background:var(--grad);border-radius:20px;padding:24px;text-align:center;font-size:13px;color:var(--t60)}
+.empty{border:1.5px dashed #EDC75B;background:#FFF9DC;border-radius:20px;padding:24px;text-align:center;font-size:13px;color:var(--t60)}
 .list{background:#fff;border-radius:24px;padding:4px 12px;box-shadow:0 1px 2px #463F3414}
 .tx{display:flex;align-items:center;gap:14px;padding:12px 0;width:100%;text-align:left}
 .tx+.tx{border-top:1px solid #F1F0EC}
@@ -155,7 +158,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .nav button.on{color:var(--pri)}
 .nav .ni{width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
 .nav button.on .ni{background:var(--pri);color:var(--t100)}
-.plus{width:76px;height:76px;border-radius:50%;background:var(--pri);border:5px solid #fff;display:grid;place-items:center;margin:-38px auto 0;box-shadow:0 6px 16px #F9CC3A80}
+.nav .ni{width:30px;height:30px}
+.nav .plus{color:var(--t100)}
+.plus{width:76px;height:76px;border-radius:50%;background:var(--pri);color:var(--t100);border:5px solid #fff;display:grid;place-items:center;margin:-38px auto 0;box-shadow:0 6px 16px #F9CC3A80}
 /* overlays */
 .ovl{position:absolute;inset:0;background:#463F3499;z-index:40;animation:fi .2s}
 @keyframes fi{from{opacity:0}}
@@ -183,7 +188,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .dock i{border-radius:18px;background:#FFFDF3}
 /* screenshot thumbs */
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.th{height:148px;border-radius:16px;border:2px solid var(--t20);background:#fff;padding:10px;position:relative;text-align:left;overflow:hidden}
+.th{height:142px;border-radius:14px;border:1.5px solid var(--t20);background:#fff;padding:10px;position:relative;text-align:left;overflow:hidden}
 .th.on{border-color:var(--green);border-width:3px}
 .th .ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center}
 .th s{display:block;height:7px;border-radius:4px;background:#E7E6E2;margin:7px 0;text-decoration:none}
@@ -202,7 +207,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tag{font-size:12px;border-radius:8px;padding:2px 8px;display:inline-flex;gap:4px;align-items:center;margin-top:4px}
 .tag.g{background:#EEEDEA;color:var(--t80)}.tag.y{background:var(--grad);border:1px solid var(--sec)}
 .menu{background:#fff;border-radius:24px;padding:6px 16px;margin-top:16px;box-shadow:0 1px 2px #463F3414}
-.mi{display:flex;align-items:center;gap:14px;padding:10px 0;width:100%;text-align:left;font-size:16px;font-weight:600}
+.mi{display:flex;align-items:center;gap:12px;padding:6px 0;width:100%;text-align:left;font-size:15px;font-weight:600}
+.mi .ico.s{width:32px;height:32px}
 .mi .v{margin-left:auto;font-size:13px;color:var(--t60);font-weight:500;display:flex;gap:6px;align-items:center}
 .tog{width:52px;height:30px;border-radius:15px;background:var(--t20);position:relative;flex:none;transition:background .2s}
 .tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
@@ -214,7 +220,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tabs{display:flex;gap:8px;margin-top:20px}
 .tabs button{height:36px;padding:0 16px;border-radius:18px;border:1.5px solid var(--t20);background:#fff;font-size:14px}
 .tabs button.on{background:var(--pri);border-color:var(--pri)}
-.bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:14px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:14px}
 .bars div{flex:1;text-align:center;font-size:12px;color:var(--t60)}
 .bars i{display:block;border-radius:8px;background:var(--sec);margin:0 auto 6px;min-height:8px}
 .bars i.on{background:var(--pri)}
@@ -294,7 +300,10 @@ const FEEDBACK_FORM_URL = ""; // opsional: isi link Google Form, contoh "https:/
 /* ============ IKON ============ */
 const P={
 home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
-hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+hist:'<path d="M20.5 10A8.5 8.5 0 1 0 12 20.5"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l2 1.5"/><path d="M15 16h6M15 19h6"/>',
+budg:'<rect x="3" y="10" width="4" height="5" rx="1.5"/><rect x="9.5" y="7" width="4" height="8" rx="1.5"/><rect x="16" y="3" width="4" height="12" rx="1.5"/><path d="M18 18v4M16 20h4"/>',
+pen:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+bellf:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z" fill="currentColor"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="currentColor"/><path d="M3 5.5A9 9 0 0 1 5.5 2.5M21 5.5a9 9 0 0 0-2.5-3"/>',
 chart:'<path d="M5 20V12M10 20V8M15 20v-5M20 20V5"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
@@ -331,7 +340,7 @@ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12"
 xc:'<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="m9 9 6 6M15 9l-6 6" stroke="#fff"/>'
 };
 const I=(n,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
-const LOGO=(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M7 28c0-9 5.5-17 13.5-17C27 11 31 16 32 21h-6a3 3 0 0 0 0 6h6v1z" fill="#F9CC3A"/><path d="M14 28c0-7 3-13 8-15-4 4-5 9-4.5 15z" fill="#F4B322"/><rect x="25" y="20" width="9" height="8" rx="2" fill="#181001"/><circle cx="29" cy="24" r="1.3" fill="#F9CC3A"/></svg>`;
+const LOGO=(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M7 29C7 18 13 10 21 10c6 0 10 4 11.5 8.5L27 21c-1-3.5-3.2-5.5-6-5.5-4.5 0-7.5 5-7.5 13.5z" fill="#F9CC3A"/><path d="M7 29c0-6 1.5-11 4.5-14.5-1 4-1 9-.5 14.5z" fill="#F4B322"/><rect x="15" y="21" width="14" height="8.5" rx="2.6" fill="#F4B322"/><rect x="17" y="23" width="10" height="4.5" rx="1.6" fill="#fff"/><circle cx="25" cy="25.2" r="1.1" fill="#F4B322"/><path d="M31 22.5l3-1.3M31.5 25.5h3M31 28.3l2.8 1.3" stroke="#F4B322" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
 /* ============ UTIL ============ */
 const $=s=>document.querySelector(s);
@@ -391,12 +400,14 @@ const SB=(dark)=>`<div class="sb" style="${dark?'color:#fff':''}"><span>9:41</sp
 const TOP=(t)=>`<div class="top"><button class="back" data-a="back" aria-label="Kembali">${I('back')}</button><div class="h2">${t}</div></div>`;
 const NAV=(on)=>`<nav class="nav">
 <button class="${on==='home'?'on':''}" data-a="go" data-v="home"><span class="ni">${I('home',20)}</span>Beranda</button>
-<button class="${on==='hist'?'on':''}" data-a="go" data-v="hist"><span class="ni">${I('hist',20)}</span>Riwayat</button>
-<div><button class="plus" data-a="add" aria-label="Tambah transaksi">${I('plus',34,3)}</button></div>
-<button class="${on==='budget'?'on':''}" data-a="go" data-v="budget"><span class="ni">${I('chart',20,2.5)}</span>Anggaran</button>
+<button class="${on==='hist'?'on':''}" data-a="go" data-v="hist"><span class="ni">${I('hist',20,1.8)}</span>Riwayat</button>
+<div><button class="plus" data-a="add" aria-label="Tambah transaksi">${I('plus',32,4.2)}</button></div>
+<button class="${on==='budget'?'on':''}" data-a="go" data-v="budget"><span class="ni">${I('budg',20,2)}</span>Anggaran</button>
 <button class="${on==='profile'?'on':''}" data-a="go" data-v="profile"><span class="ni">${I('user',20)}</span>Profil</button></nav>`;
 const CHIPS=(sel,act='cat')=>`<div class="chips">${Object.entries(CATS).map(([k,c])=>`<button class="chip ${sel===k?'on':''}" data-a="${act}" data-v="${k}">${I(k,18)}${c.l}</button>`).join('')}</div>`;
-const TXROW=t=>{const c=CATS[t.cat]||CATS.lainnya;return `<button class="tx" data-a="openTx" data-v="${t.id}"><span class="ci" style="background:${c.bg}">${I(t.cat,22)}</span><span class="sp"><div class="n">${esc(t.name)}</div><div class="m">${c.l} · ${esc(t.time)}${t.auto?`<span class="spk">${I('spark',11)}</span>`:''}</div></span><span class="ar"><span class="a">-${rp(t.amt)}</span>${t.pending?`<span class="pend">${I('sync',11,2.5)}Menunggu sinkron</span>`:''}</span></button>`};
+const TXROW=(t,ed)=>{const c=CATS[t.cat]||CATS.lainnya;return `<button class="tx" data-a="openTx" data-v="${t.id}"><span class="ci" style="background:${c.bg}">${I(t.cat,22)}</span><span class="sp"><div class="n">${esc(t.name)}</div><div class="m">${esc(t.lbl||c.l)} · ${esc(t.time)}${t.auto?`<span class="spk">${I('spark',11)}</span>`:''}</div></span><span class="ar"><span class="a">-${rp(t.amt)}</span>${t.pending?`<span class="pend">${I('sync',11,2.5)}Menunggu sinkron</span>`:''}</span>${ed===true?`<span class="ed">${I('pen',18)}</span>`:''}</button>`};
+const TXE=t=>TXROW(t,true);
+const DASAR=b=>`<div class="dsr">Jatah harian: ${rp(b.total)} ÷ 30 hari<br>Dihitung ulang tiap pagi dari sisa anggaran.</div>`;
 
 const SCR={
 welcome:()=>`<div class="scr nonav" style="padding:0">
@@ -412,7 +423,7 @@ welcome:()=>`<div class="scr nonav" style="padding:0">
 
 home:()=>{const b=S.budget,sh=sisaHari(),over=b&&sh<0,today=S.tx.slice().reverse();
  return `<div class="scr"><div class="hero"></div>
- <div class="row"><span style="filter:drop-shadow(0 4px 10px #F9CC3A80)">${LOGO(40)}</span><b style="font-size:20px">Arusaku</b><span class="sp"></span><button data-a="go" data-v="notif" aria-label="Notifikasi" style="width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center">${I('bell',20)}</button></div>
+ <div class="row"><span style="filter:drop-shadow(0 4px 10px #F9CC3A80)">${LOGO(40)}</span><b style="font-size:20px">Arusaku</b><span class="sp"></span><button class="pg" data-a="go" data-v="notif" aria-label="Pengingat">${I('bellf',20,1.8)}Pengingat</button></div>
  <div class="sm" style="margin-top:18px;color:var(--t80)">${b?'Halo, Hanni!':'Halo, selamat datang'}</div>
  <div class="h1" style="margin-top:2px">${b?'Minggu, 1 November':'November 2026'}</div>
  ${S.offline?`<div class="banner off">${I('wifioff',18)}<span>Kamu sedang offline. Catatanmu aman di HP.</span></div>`:''}
@@ -423,7 +434,8 @@ home:()=>{const b=S.budget,sh=sisaHari(),over=b&&sh<0,today=S.tx.slice().reverse
   <div class="bar"><i style="width:${Math.min(100,spent()/b.total*100)}%"></i></div>
   <div class="row sm" style="color:var(--t80)"><span>Terpakai ${rp(spent())}</span><span class="sp"></span><span>dari ${rp(b.total)}</span></div>
   <div class="two"><div class="mini"><span>Jatah harian</span><b>${rp(jatah())}</b></div>
-  ${over?`<div class="mini redb"><span>Lewat dari jatah</span><b>${rp(-sh)}</b></div>`:`<div class="mini dark"><span>Sisa hari ini</span><b>${rp(sh)}</b></div>`}</div></div>
+  ${over?`<div class="mini redb"><span>Lewat dari jatah</span><b>${rp(-sh)}</b></div>`:`<div class="mini dark"><span>Sisa hari ini</span><b>${rp(sh)}</b></div>`}</div>${DASAR(b)}</div>
+  ${S.tx.length?`<div style="text-align:right;margin-top:6px"><button class="lnk" style="display:inline;width:auto;height:auto;margin:0;font-size:13px;font-weight:500" data-a="go" data-v="summary">Lihat ringkasan</button></div>`:''}
   ${over?`<div class="banner over"><span class="dot">!</span><span>Jatah hari ini lewat ${rp(-sh)}. Tenang, jatah besok otomatis menyesuaikan.</span></div>`:''}`}
  ${b?`<div class="qa"><button data-a="quick"><span class="ico">${I('bolt',20)}</span>Catat cepat</button><button data-a="shot"><span class="ico">${I('scan',20)}</span>Screenshot</button></div>`:''}
  <div class="sech"><div class="h2">Riwayat hari ini</div><button data-a="go" data-v="hist">Lihat semua</button></div>
@@ -433,16 +445,16 @@ home:()=>{const b=S.budget,sh=sisaHari(),over=b&&sh<0,today=S.tx.slice().reverse
 budgetSet:()=>{const edit=!!S.budget,a=S.d.amt||0,j=Math.floor(a/30/1000)*1000;
  return `<div class="scr nonav"><div class="hero" style="height:250px;border-radius:0"></div>${TOP(edit?'Ubah anggaran':'Atur anggaran')}
  <p class="body">${edit?'Ubah anggaran bulan ini. Jatah harian ikut dihitung ulang otomatis.':'Berapa uang bulananmu? Kami bagi otomatis jadi jatah per hari.'}</p>
- <label class="lbl" for="bIn">Total uang bulan ini</label><input id="bIn" class="inp" inputmode="numeric" placeholder="Contoh: Rp2.000.000" data-m="budget" value="${fmtIn(a)}" autocomplete="off">
+ <label class="lbl" for="bIn">Total uang bulan ini</label><input id="bIn" class="inp" inputmode="numeric" placeholder="Contoh: Rp2.000.000" data-m="budget" value="${fmtIn(a)}" autocomplete="off"><div class="cap" style="margin-top:6px">Isi uang untuk pengeluaran harian, di luar kos dan tagihan tetap.</div>
  <label class="lbl">Mulai dihitung dari</label><div class="inp" style="justify-content:space-between">1 November 2026 ${I('cal',20)}</div>
  <div class="bcard" style="margin-top:20px;padding:18px 20px"><div class="row"><span class="sm" style="color:var(--t80);font-weight:600">Jatah harianmu</span><span class="sp"></span><span class="badge">30 hari</span></div><div class="money" id="bJ" style="margin-top:8px">${rp(j)}</div><div class="cap" id="bT" style="color:var(--t80);margin-top:4px">${rp(a)} untuk 30 hari.</div></div>
- <div class="info" style="margin-top:20px">${I('info',20)}<span><b>Jatah harian</b> = sisa anggaran dibagi sisa hari, dihitung ulang tiap pagi.</span></div>
+ <div class="info" style="margin-top:20px">${I('info',20)}<span><b>Jatah harian = sisa anggaran dibagi sisa hari, dihitung ulang tiap pagi. Jumlah hari dihitung otomatis mengikuti kalender bulan berjalan, jadi nggak perlu diisi manual.</b></span></div>
  <div style="height:110px"></div></div><div class="foot"><button class="btn" id="bSave" data-a="saveBudget" ${a<10000?'disabled':''}>${edit?'Simpan Perubahan':'Simpan Anggaran'}</button></div>`},
 
 budgetReady:()=>`<div class="scr nonav"><div class="hero" style="height:330px"></div>
  <div style="text-align:center;margin-top:44px"><div style="position:relative;width:150px;height:74px;margin:0 auto"><svg width="150" height="74" viewBox="0 0 150 74" style="position:absolute;inset:0" stroke="#768C3A" stroke-width="5" stroke-linecap="round"><path d="M8 24l22 10M8 54l22-8M142 24l-22 10M142 54l-22-8"/></svg><div style="position:absolute;left:43px;top:5px;width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center">${I('check',30,3)}</div></div><div class="h1" style="font-size:22px;margin-top:20px">Anggaranmu sudah siap</div><p class="sm">Mulai hari ini, Arusaku bantu jaga jatah harianmu.</p></div>
- <div class="bcard" style="margin-top:36px"><div class="row"><span class="sm" style="color:var(--t80);font-weight:600">Sisa anggaran November</span><span class="sp"></span><span class="badge">30 hari lagi</span></div><div class="money" style="margin-top:10px">${rp(sisaAng())}</div><div class="bar"><i style="width:0"></i></div><div class="two"><div class="mini"><span>Jatah harian</span><b>${rp(jatah())}</b></div><div class="mini dark"><span>Sisa hari ini</span><b>${rp(sisaHari())}</b></div></div></div>
- </div><div class="foot"><button class="btn" data-a="go" data-v="widgetGuide">Lanjut Pasang Widget</button><button class="lnk" data-a="go" data-v="home">Lewati dulu</button></div>`,
+ <div class="bcard" style="margin-top:36px"><div class="row"><span class="sm" style="color:var(--t80);font-weight:600">Sisa anggaran November</span><span class="sp"></span><span class="badge">30 hari lagi</span></div><div class="money" style="margin-top:10px">${rp(sisaAng())}</div><div class="bar"><i style="width:0"></i></div><div class="row sm" style="color:var(--t80)"><span>Terpakai ${rp(spent())}</span><span class="sp"></span><span>dari ${rp((S.budget||{total:0}).total)}</span></div><div class="two"><div class="mini"><span>Jatah harian</span><b>${rp(jatah())}</b></div><div class="mini dark"><span>Sisa hari ini</span><b>${rp(sisaHari())}</b></div></div>${DASAR(S.budget||{total:0})}</div>
+ </div><div class="foot"><button class="btn" data-a="go" data-v="widgetGuide">Lanjut Pasang Widget</button><p class="cap" style="text-align:center;margin:8px 0 0">Widget = pintasan catat di layar utama HP, tanpa buka aplikasi.</p><button class="lnk" data-a="go" data-v="home">Lewati dulu</button></div>`,
 
 widgetGuide:()=>`<div class="scr nonav">${TOP('Pasang widget')}
  <p class="body" style="color:var(--t60)">Tambahkan widget Arusaku ke layar utama supaya catat pengeluaran cukup beberapa ketukan.</p>
@@ -451,7 +463,7 @@ widgetGuide:()=>`<div class="scr nonav">${TOP('Pasang widget')}
  <div style="height:120px"></div></div><div class="foot"><button class="btn" data-a="widgetDone">Sudah Terpasang</button><button class="lnk" data-a="${S.arg==='profile'?'back':'goHome'}">${S.arg==='profile'?'Kembali':'Lewati dulu'}</button></div>`,
 
 widgetDone:()=>`<div class="scr nonav"><div class="h1" style="font-size:20px;margin-top:14px">Widget sudah terpasang</div><p class="sm">Begini tampilannya di layar utama HP kamu.</p>
- <div style="border:6px solid #E8E2C4;border-radius:44px;height:520px;background:#FBDE73;margin-top:16px;padding:26px 22px;overflow:hidden"><div class="cap" style="text-align:center;color:var(--t80)">Minggu, 1 November</div><div class="wg" style="margin-top:14px;pointer-events:none">${WIDGET(true)}</div><div class="apps" style="margin-top:20px;gap:12px 14px">${'<i></i>'.repeat(4)}</div></div>
+ <div style="border:5px solid #E6E1CF;border-radius:40px;height:470px;background:#FBEFB8;margin:16px 26px 0;padding:22px 18px;overflow:hidden"><div class="cap" style="text-align:center;color:var(--t80)">Minggu, 1 November</div><div class="wg" style="margin-top:12px;pointer-events:none;transform:scale(.94);transform-origin:top center">${WIDGET(true)}</div><div class="apps" style="margin-top:14px;gap:12px 14px">${'<i style="height:46px;background:#F9E7A0"></i>'.repeat(4)}</div></div>
  </div><div class="foot"><button class="btn" data-a="go" data-v="phone">Coba Catat Pertama</button><button class="lnk" data-a="goHome">Ke Beranda</button></div>`,
 
 phone:()=>`<div class="hs"><div class="sm" style="color:var(--t80)">Minggu</div><div class="h1" style="margin:0">1 November</div>
@@ -461,14 +473,14 @@ phone:()=>`<div class="hs"><div class="sm" style="color:var(--t80)">Minggu</div>
  <div class="apps">${['Pesan','Kamera','Peta','Musik','Jam','Foto','Catatan','Kalender'].map((a,i)=>`<div><i class="${i%3===1?'d':''}"></i>${a}</div>`).join('')}</div>
  <div class="dock"><i></i><i></i><i></i><i></i></div></div>`,
 
-manual:()=>`<div class="scr nonav"><div class="hero" style="height:250px;border-radius:0"></div>${TOP('Catat pengeluaran')}
+manual:()=>`<div class="scr nonav"><div class="hero" style="height:120px"></div>${TOP('Catat pengeluaran')}
  <label class="lbl" for="mAmt">Nominal</label><input id="mAmt" class="inp" inputmode="numeric" placeholder="Rp0" data-m="amt" value="${fmtIn(S.d.amt)}" autocomplete="off">
  <label class="lbl">Kategori</label>${CHIPS(S.d.cat)}
  <label class="lbl" for="mName">Penerima atau catatan</label><input id="mName" class="inp" placeholder="Contoh: Warung Bu Ani" data-m="name" value="${esc(S.d.name)}" autocomplete="off">
  <label class="lbl">Waktu</label><div class="inp">${esc(S.d.time)}</div>
  <div style="height:140px"></div></div><div class="foot"><button class="btn" id="mSave" data-a="saveManual" ${S.d.amt&&S.d.cat?'':'disabled'}>Simpan</button><button class="lnk" data-a="back">Batal</button></div>`,
 
-edit:()=>{const d=S.d;return `<div class="scr nonav">${TOP('Ubah transaksi')}
+edit:()=>{const d=S.d;return `<div class="scr nonav"><div class="hero" style="height:120px"></div>${TOP('Ubah transaksi')}
   <label class="lbl" for="eAmt">Nominal</label><input id="eAmt" class="inp" inputmode="numeric" data-m="amt" value="${fmtIn(d.amt)}">
  <label class="lbl">Kategori</label>${CHIPS(d.cat)}
  <label class="lbl" for="eName">Penerima atau catatan</label><input id="eName" class="inp" data-m="name" value="${esc(d.name)}">
@@ -478,12 +490,12 @@ edit:()=>{const d=S.d;return `<div class="scr nonav">${TOP('Ubah transaksi')}
 hist:()=>{const srch=S.arg==='search',q=S.q.trim().toLowerCase(),list=S.tx.slice().reverse().filter(t=>!srch||!q||t.name.toLowerCase().includes(q)),sp=spent(),lim={hari:jatah(),minggu:jatah()*7,bulan:S.budget?S.budget.total:0}[S.ht],lab={hari:'hari ini',minggu:'minggu ini',bulan:'bulan ini'}[S.ht];
  if(srch)return `<div class="scr nonav"><div class="hero" style="height:120px"></div><div class="row" style="margin-top:6px;gap:10px"><button class="back" data-a="toggleSearch" aria-label="Tutup pencarian">${I('back')}</button><label class="srch">${I('search',18)}<input id="qIn" placeholder="Cari nama penerima…" data-m="q" value="${esc(S.q)}" autocomplete="off">${S.q?`<button data-a="clearQ" aria-label="Hapus kata kunci" style="color:var(--t40);display:grid">${I('xc',20)}</button>`:''}</label></div>
  ${q?`<div class="sm" style="margin:16px 0 10px;color:var(--t80)">${list.length} hasil untuk “${esc(S.q)}”</div>`:'<div class="sm" style="margin:16px 0 10px;color:var(--t80)">Ketik nama penerima untuk mencari.</div>'}
- ${q?(list.length?`<div class="list">${list.map(TXROW).join('')}</div>`:`<div class="card" style="text-align:center;padding:30px 20px"><div style="width:58px;height:58px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center">${I('search',26)}</div><div class="ttl" style="margin-top:12px">Tidak ada yang cocok</div><p class="sm" style="margin:6px 0 0">Coba kata lain.</p></div>`):''}</div>`;
- return `<div class="scr"><div class="hero" style="height:120px"></div><div class="row" style="margin-top:6px"><div class="h1" style="margin:0">Riwayat</div><span class="sp"></span><button data-a="toggleSearch" aria-label="Cari" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--t20);display:grid;place-items:center">${I('search',20)}</button></div>
+ ${q?(list.length?`<div class="list">${list.map(TXE).join('')}</div>`:`<div class="card" style="text-align:center;padding:30px 20px"><div style="width:58px;height:58px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center">${I('search',26)}</div><div class="ttl" style="margin-top:12px">Tidak ada yang cocok</div><p class="sm" style="margin:6px 0 0">Coba kata lain.</p></div>`):''}</div>`;
+ return `<div class="scr"><div class="hero" style="height:120px"></div><div class="row" style="margin-top:6px"><div class="h1" style="margin:0">Riwayat</div><span class="sp"></span>${S.tx.length?`<button data-a="toggleSearch" aria-label="Cari" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--t20);display:grid;place-items:center">${I('search',20)}</button>`:'<span style="height:44px"></span>'}</div>
  <div class="tabs">${[['hari','Hari ini'],['minggu','Minggu ini'],['bulan','Bulan ini']].map(([k,l])=>`<button class="${S.ht===k?'on':''}" data-a="ht" data-v="${k}">${l}</button>`).join('')}</div>
  ${S.tx.length&&S.budget?`<div style="background:var(--grad);border:1.5px solid var(--orange);border-radius:20px;padding:16px 20px;margin-top:16px"><div class="row"><span class="sm" style="color:var(--t80)">Pengeluaran ${lab}</span><span class="sp"></span><span class="sm" style="color:var(--t80)">${S.tx.length} transaksi</span></div><div class="row" style="margin-top:2px"><b style="font-size:20px">-${rp(sp)}</b><span class="sp"></span><span class="sm" style="color:${lim-sp<0?'var(--bad)':'var(--t80)'}">${lim-sp<0?'Lewat '+rp(sp-lim):'Sisa '+rp(lim-sp)}</span></div><div class="bar g ${lim-sp<0?'r':''}" style="margin:12px 0 0"><i style="width:${Math.min(100,sp/lim*100)}%"></i></div></div>`:''}
- ${S.tx.some(t=>t.auto)?`<div class="info" style="margin-top:12px;border-color:var(--sec);background:#FFFDF0">${I('spark',20)}<span>Kategori diisi <b>otomatis</b> dari nama penerima. <b>Ketuk</b> kalau kurang pas.</span></div>`:''}
- ${list.length?`<div class="ttl" style="margin:20px 0 10px;font-weight:500">${S.ht==='hari'?'Hari ini':'Minggu, 1 November'}</div><div class="list">${list.map(TXROW).join('')}</div>${S.ht==='hari'?'<p class="cap" style="text-align:center;margin-top:14px">Ketuk transaksi untuk mengubah atau menghapusnya.</p>':''}`:`<div class="card" style="text-align:center;padding:30px 20px;margin-top:20px"><div style="width:74px;height:74px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center"><span style="width:56px;height:56px;border-radius:50%;background:var(--pri);display:grid;place-items:center">${I('wallet',24)}</span></div><div class="ttl" style="margin-top:12px">Belum ada transaksi</div><p class="sm" style="margin:6px 0 16px">Catat pengeluaran pertamamu lewat widget, catat cepat, atau screenshot.</p><button class="btn" data-a="add">Catat Pengeluaran</button></div>`}
+ ${S.tx.some(t=>t.auto)?`<div class="info" style="margin-top:12px;border-color:var(--sec);background:#FFFDF0">${I('spark',20)}<span>Kategori diisi otomatis dari nama penerima.</span></div>`:''}
+ ${list.length?`<div class="ttl" style="margin:20px 0 0;font-weight:500">${S.ht==='hari'?'Hari ini':'Minggu, 1 November'}</div><p class="sm" style="margin:10px 0 14px;color:var(--t80)">${S.tx.some(t=>t.auto)?'Ketuk transaksi untuk mengubah kategorinya.':'Ketuk transaksi untuk mengubah atau menghapus.'}</p><div class="list">${list.map(TXE).join('')}</div>`:`<div style="text-align:center;padding:80px 10px 0"><div style="width:96px;height:96px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center"><span style="width:72px;height:72px;border-radius:50%;background:var(--pri);display:grid;place-items:center;box-shadow:0 0 0 6px #FFF3BD">${I('wallet',30)}</span></div><div class="h2" style="margin-top:22px">Belum ada transaksi</div><p class="body" style="margin:6px 20px 22px;color:var(--t60)">Catat pengeluaran pertamamu lewat widget atau screenshot. Nanti muncul di sini.</p><button class="btn" data-a="add">Catat Pengeluaran</button></div>`}
  </div>${NAV('hist')}`},
 
 budget:()=>{const b=S.budget;return `<div class="scr"><div class="hero" style="height:150px"></div><div class="h1" style="margin-top:12px">Anggaran</div>
@@ -505,7 +517,7 @@ summary:()=>{const w=S.sumTab==='w',cs=catSum(),tot=spent(),lim=w?jatah()*7:(S.b
  return `<div class="scr"><div class="hero" style="height:120px"></div>${TOP('Ringkasan')}${seg}
  <div style="background:var(--grad);border:1.5px solid var(--orange);border-radius:24px;padding:20px;margin-top:16px"><div class="sm" style="color:var(--t80)">Minggu 1 · 1–7 Nov</div><div class="money" style="margin-top:6px">${rp(tot)}</div><div class="row sm" style="color:var(--t80);margin-top:8px"><span>Sisa jatah ${rp(lim-tot)}</span><span class="sp"></span><span>dari ${rp(lim)}</span></div></div>
  <div class="card" style="margin-top:14px"><div class="row"><b>Per hari</b><span class="sp"></span><span class="cap">Baru mulai hari ini</span></div>
- <div class="bars">${days.map((d,i)=>`<div>${i===0&&tot?`<b style="display:block;color:var(--t100);font-size:12px">${Math.round(tot/1000)}rb</b>`:''}<i class="${i===0?'on':''}" style="height:${i===0&&tot?Math.max(10,Math.min(76,tot/jatah()*76)):8}px;width:28px"></i>${d}</div>`).join('')}</div></div>
+ <div class="bars">${days.map((d,i)=>`<div>${i===0&&tot?`<b style="display:block;color:var(--t100);font-size:12px">${Math.round(tot/1000)}rb</b>`:''}<i class="${i===0?'on':''}" style="height:${i===0&&tot?Math.max(10,Math.min(80,tot/jatah()*80)):8}px;width:32px"></i>${d}</div>`).join('')}</div></div>
  <div class="card" style="margin-top:14px"><b>Ke mana uangmu?</b>${cs.length?cs.map(([k,v],i)=>`<div style="margin-top:12px"><div class="row"><span style="width:9px;height:9px;border-radius:50%;background:${cols[i]}"></span><b style="font-size:14px">${CATS[k].l}</b><span class="sp"></span><span class="sm">${rp(v)} · ${pct(v)}%</span></div><div class="bar y" style="margin:6px 0 0;height:6px;background:#F1F0EC"><i style="width:${v/tot*100}%;background:${cols[i]};min-width:0"></i></div></div>`).join(''):'<p class="sm">Belum ada transaksi.</p>'}</div>
  </div>${NAV('budget')}`},
 
@@ -527,7 +539,7 @@ notif:()=>{const n=S.notif,blocked=n.perm==='no',on=k=>!blocked&&n[k];return `<d
  <p class="body" style="color:var(--t60)">Atur kapan Arusaku mengingatkanmu.</p>
  ${blocked?`<div class="card" style="margin-top:4px"><div class="ttl">Notifikasi belum diizinkan</div><div class="sm">Aktifkan di Pengaturan HP supaya pengingat dan peringatan jatah bisa masuk.</div></div>`:''}
  <div style="${blocked?'pointer-events:none':''}">
- <div class="card" style="margin-top:14px"><div class="row"><span class="sp"><div class="ttl">Pengingat catat harian</div><div class="sm">Jika ada pengeluaran yang belum dicatat.</div></span><button class="tog ${on('daily')?'on':''}" data-a="nt" data-v="daily" aria-label="Pengingat harian"></button></div>
+ <div class="card" style="margin-top:14px"><div class="row"><span class="sp"><div class="ttl">Pengingat catat harian</div><div class="sm">Pengingat tiap hari agar kamu ingat mengecek pengeluaran.</div></span><button class="tog ${on('daily')?'on':''}" data-a="nt" data-v="daily" aria-label="Pengingat harian"></button></div>
  <div class="row" style="margin-top:14px"><span class="body">Jam pengingat</span><span class="sp"></span><button class="pill" data-a="nHour">${n.hour} ${I('chev',14)}</button></div></div>
  <div class="card" style="margin-top:14px"><div class="row"><span class="sp"><div class="ttl">Peringatan jatah</div><div class="sm">Sebelum jatah harian atau mingguanmu terlewat.</div></span><button class="tog ${on('warn')?'on':''}" data-a="nt" data-v="warn" aria-label="Peringatan jatah"></button></div>
  <div class="row" style="margin-top:14px"><span class="body">Ingatkan saat terpakai</span><span class="sp"></span><button class="pill" data-a="nPct">${n.pct}% ${I('chev',14)}</button></div></div>
@@ -643,11 +655,10 @@ function PRIV_OLD(){return [['mobile','Dibaca langsung di HP','Prosesnya berjala
 /* contoh screenshot */
 const TH=(lines,head)=>`${head||''}${lines.map(w=>`<s style="width:${w}%"></s>`).join('')}`;
 const SAMPLES=[
- {k:'ewallet',l:'E-wallet · Gojek',thumb:TH([60,90,40,80],'<em>Pembayaran</em><b style="font-size:13px">Rp18.000</b><em style="color:var(--ok);font-weight:500">Berhasil · Gojek</em>')},
- {k:'mutasi',l:'Mutasi m-banking',thumb:TH([],'<em>Mutasi Rekening</em>'+['12.000','5.000','18.000','100.000'].map(v=>`<div style="display:flex;justify-content:space-between;font-size:9px;margin-top:5px"><span style="width:40%;height:6px;background:#E7E6E2;border-radius:3px;margin-top:3px"></span>-${v}</div>`).join(''))},
- {k:'qris',l:'Bukti QRIS',thumb:TH([70,50],'<em>QRIS</em><div style="width:44px;height:44px;margin:6px 0;background:repeating-conic-gradient(#181001 0 25%,#fff 0 50%) 0 0/11px 11px;border:3px solid #fff;outline:1px solid #ddd"></div>')},
- {k:'blur',l:'Foto buram',thumb:`<div style="filter:blur(2.5px)">${TH([70,90,50,80,60],'<em>Struk</em><b>Rp??.000</b>')}</div>`},
- {k:'struk',l:'Foto struk kertas',thumb:`<em style="font-size:8px">TOKO MAJU JAYA</em>${TH([80,60,80,60,70])}<div style="display:flex;justify-content:space-between;font-size:8px;font-weight:700;margin-top:6px">TOTAL<span style="width:22px;height:6px;background:#181001;border-radius:3px;margin-top:2px"></span></div>`}
+ {k:'ewallet',l:'Bukti bayar e-wallet (Gojek)',thumb:`<s style="width:48%;background:#B9C79A;height:8px"></s><s style="width:78%;background:#5B574C;height:14px"></s><s style="width:85%"></s><s style="width:62%"></s><s style="width:85%"></s>`},
+ {k:'qris',l:'Detail pembayaran QRIS',thumb:`<div style="text-align:center"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#3BB9E6;margin-top:2px"></span><div style="font-size:9px;font-weight:700;margin-top:2px">Rp23.000</div><div style="height:4px;width:70%;background:#EEE;border-radius:2px;margin:3px auto"></div><div style="border:1px solid #BFE3C3;background:#EFFAF0;border-radius:5px;height:24px;margin:8px 0 6px"></div></div><em style="font-size:7px">Transaction details</em>${'<div style="display:flex;justify-content:space-between;margin-top:4px"><span style="width:35%;height:3px;background:#E7E6E2"></span><span style="width:25%;height:3px;background:#C9C7C2"></span></div>'.repeat(4)}`},
+ {k:'mutasi',l:'Mutasi m-banking',thumb:`<div style="text-align:center;font-size:9px;font-weight:800;color:#0B5BA8">m-Banking</div><div style="text-align:center;font-size:8px;font-weight:700">Transaksi Berhasil</div>${'<div style="display:flex;justify-content:space-between;margin-top:5px"><span style="width:32%;height:3px;background:#C9C7C2"></span><span style="width:38%;height:3px;background:#5B574C"></span></div>'.repeat(9)}`},
+ {k:'struk',l:'Foto struk kertas',thumb:`<em style="font-size:8px">TOKO MAJU JAYA</em><s style="width:60%"></s><hr style="border:0;border-top:1px dashed #DDD;margin:6px 0">${'<div style="display:flex;justify-content:space-between;margin:5px 0"><span style="width:50%;height:4px;background:#E7E6E2;border-radius:2px"></span><span style="width:20%;height:4px;background:#E7E6E2;border-radius:2px"></span></div>'.repeat(4)}<div style="display:flex;justify-content:space-between;font-size:8px;font-weight:700;margin-top:8px">TOTAL<span style="width:22px;height:6px;background:#181001;border-radius:3px;margin-top:2px"></span></div>`}
 ];
 const BANKS=[{n:'BCA',s:'BCA',bg:'#E7F0FB',fg:'#0B5BA8'},{n:'Bank Mandiri',s:'MDR',bg:'#13315C',fg:'#F9CC3A'},{n:'BNI',s:'BNI',bg:'#E6F4F3',fg:'#E35205'},{n:'GoPay',s:'GP',bg:'#00AED6',fg:'#fff'},{n:'OVO',s:'OVO',bg:'#4C2A86',fg:'#fff'},{n:'DANA',s:'DN',bg:'#118EEA',fg:'#fff'}];
 const isDup=(n,a)=>S.tx.some(t=>t.name.toLowerCase()===n.toLowerCase()&&t.amt===a);
@@ -665,7 +676,8 @@ function OVL(){const o=S.ov;if(!o)return'';
  if(o==='bankPerm')return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="h2">Izinkan baca mutasi?</div><p class="sm" style="font-size:14px;margin-top:4px">Biar pengeluaran dari akun ${esc(S.d.bank)} bisa tercatat otomatis.</p>${['Hanya membaca mutasi. Arusaku tidak bisa transfer atau ubah saldo.','Nomor rekening tidak disimpan.','Bisa kamu hentikan kapan saja.'].map(t=>`<div class="chk"><i>${I('check',13,3)}</i><span>${t}</span></div>`).join('')}<button class="btn" style="margin-top:22px" data-a="bankOk">Izinkan</button><button class="btn out" style="margin-top:10px" data-a="close">Batal</button></div>`;
  if(o==='cat'){const t=S.tx.find(x=>x.id===S.d.id);if(!t)return'';const g=t.guess||t.cat;return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="row"><div class="h2">Ubah kategori</div><span class="sp"></span><button data-a="close" aria-label="Tutup" style="width:34px;height:34px;border-radius:50%;background:#F1F0EC;display:grid;place-items:center">${I('x',18)}</button></div>
   <div class="row" style="background:#F4F3EF;border-radius:16px;padding:12px 14px;margin-top:14px"><span class="sp"><b>${esc(t.name)}</b><div class="cap">Hari ini · ${esc(t.time)}</div></span><b>-${rp(t.amt)}</b></div>
-  <div class="row sm" style="gap:6px;margin:14px 0 10px;color:var(--t80)">${I('spark',14)}Arusaku menebak: ${CATS[g].l}</div>${CHIPS(S.d.cat,'scat')}
+  <div class="row sm" style="gap:6px;margin:14px 0 10px;color:var(--t80);align-items:flex-start">${I('spark',14)}<span>Arusaku menebak: ${CATS[g].l}${S.d.cat!==g?' (kamu ubah ke kategori lain)':''}</span></div>${CHIPS(S.d.cat,'scat')}
+  ${S.d.cat==='lainnya'?`<input id="cLbl" class="inp" style="margin-top:12px" placeholder="Tulis kategori sendiri..." data-m="clbl" value="${esc(S.d.lbl||'')}" autocomplete="off">`:''}
   <div class="row" style="margin-top:16px"><span class="sp"><b style="font-size:14px">Ingat untuk ${esc(t.name)}</b><div class="cap">Transaksi berikutnya langsung masuk kategori ini.</div></span><button class="tog ${S.d.remember?'on':''}" data-a="remTog" aria-label="Ingat kategori"></button></div>
   <button class="btn" style="margin-top:18px" data-a="saveCat">Simpan Kategori</button><button class="lnk" data-a="catMore">Ubah detail lainnya</button></div>`}
  return '';
@@ -724,7 +736,7 @@ const A={
  clearQ:()=>{S.q='';render();const e=$('#qIn');e&&e.focus()},
  scat:v=>{S.d.cat=v;render()},
  remTog:()=>{S.d.remember=!S.d.remember;render()},
- saveCat:()=>{const t=S.tx.find(x=>x.id===S.d.id);if(t){const ch=t.cat!==S.d.cat;if(!t.guess)t.guess=t.cat;t.cat=S.d.cat;t.auto=false;if(S.d.remember){S.rules[t.name.toLowerCase()]=S.d.cat;S.tx.forEach(x=>{if(x.name===t.name){x.cat=S.d.cat;x.auto=false}})}emit('tx_edit',{cat:ch,via:'sheet',remember:!!S.d.remember})}S.ov=null;toast('Kategori diperbarui');render()},
+ saveCat:()=>{const t=S.tx.find(x=>x.id===S.d.id);if(t){const ch=t.cat!==S.d.cat;if(!t.guess)t.guess=t.cat;t.cat=S.d.cat;t.lbl=S.d.cat==='lainnya'&&S.d.lbl?S.d.lbl.trim():'';t.auto=false;if(S.d.remember){S.rules[t.name.toLowerCase()]=S.d.cat;S.tx.forEach(x=>{if(x.name===t.name){x.cat=S.d.cat;x.lbl=t.lbl;x.auto=false}})}emit('tx_edit',{cat:ch,via:'sheet',remember:!!S.d.remember})}S.ov=null;toast('Kategori diperbarui');render()},
  catMore:()=>{const id=S.d.id;S.ov=null;go('edit',id)},
  closePrem:()=>{S.hist=[];go('profile')},
  saveSS:()=>{const d=S.d;if(!d.amt)return;const secs=secsSince(),wasCheck=d.check;
@@ -769,6 +781,7 @@ phone.addEventListener('input',e=>{const el=e.target,m=el.dataset.m;if(!m)return
  else if(m==='wamt'){const n=num(el.value);S.d.amt=n;el.value=n?n.toLocaleString('id-ID'):'';$('#wSave').disabled=!(n&&S.d.cat)}
  else if(m==='name'){S.d.name=el.value;if(S.scr==='ssResult'&&S.d.check){const p=el.selectionStart;render();const e2=$('#rName');e2.focus();e2.setSelectionRange(p,p)}}
  else if(m==='date'){S.d.date=el.value;render()}
+ else if(m==='clbl'){S.d.lbl=el.value}
  else if(m==='famt'){const n=num(el.value);S.d.fix.amt=n;el.value=fmtIn(n);fixBtn()}
  else if(m==='fname'){S.d.fix.name=el.value;fixBtn()}
  else if(m==='fnote'){S.d.fix.note=el.value}
