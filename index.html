@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Arusaku · Prototipe UAT (Hi-Fi Wave 2)</title>
+<title>Arusaku · Prototipe UAT (Hi-Fi Wave 3)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -229,6 +229,14 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .wlogo{width:26px;height:26px;border-radius:50%;background:var(--t100);display:grid;place-items:center;flex:none}
 .search{display:flex;align-items:center;gap:8px;height:48px;border-radius:24px;border:1.5px solid var(--orange);background:#fff;padding:0 16px;margin-top:16px}
 .search input{border:0;outline:0;flex:1;font-size:16px;background:none}
+/* Wave 3 */
+.ib{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:2px;vertical-align:middle;color:inherit;opacity:.85}
+.lbi{display:inline-flex;align-items:center;gap:2px}
+.term{margin-top:16px}.term b{display:block;font-size:16px;color:var(--t100)}.term p{margin:2px 0 0;font-size:15px;line-height:22px;color:var(--t60)}
+.rtile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:.5px solid var(--t20);border-radius:24px;padding:14px 16px 14px 14px;margin-top:6px;box-shadow:0 1px 2px #463F3414}
+.lnkr{display:block;margin-left:auto;color:var(--ok);font-size:13px;font-weight:500;padding:6px 0 0}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.hgrid button{height:44px;border-radius:14px;border:1.5px solid var(--t20);background:#fff;font-weight:600}.hgrid button.on{background:var(--pri);border-color:var(--pri)}
+.xb{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--t60);margin-left:8px}
 </style>
 
 <style>
@@ -357,11 +365,11 @@ const autoCat=n=>{n=n.toLowerCase();if(/kopi|kenangan|janji|starbucks|teh|boba|j
 
 /* ============ STATE ============ */
 const base=()=>({scr:'welcome',arg:null,hist:[],budget:null,tx:[],widget:false,gallery:null,ssSeen:false,
- notif:{perm:null,daily:true,hour:'20.00',warn:true,pct:80,weekly:true},offline:false,syncing:false,premium:null,plan:'sem',bank:false,
+ notif:{perm:null,daily:true,hour:'20.00',extra:[],warn:true,pct:80,weekly:true},offline:false,syncing:false,premium:null,plan:'sem',bank:false,
  ov:null,toast:null,d:{},ss:null,ht:'hari',q:'',sumTab:'w',logT0:null,seq:1,rules:{},lockMode:null});
-let S=Object.assign(base(),ld('aru_state',{}));
-S.ov=null;S.toast=null;
-const save=()=>sv('aru_state',S);
+let S=Object.assign(base(),ld('aru_state3',{}));
+S.ov=null;S.toast=null;if(!Array.isArray(S.notif.extra))S.notif.extra=[];
+const save=()=>sv('aru_state3',S);
 const mk=(name,amt,cat,time,src,auto)=>({id:'t'+(S.seq++),name,amt,cat,time,src,auto:!!auto,pending:false});
 
 /* ============ PRESETS ============ */
@@ -429,13 +437,13 @@ home:()=>{const b=S.budget,sh=sisaHari(),over=b&&sh<0,today=S.tx.slice().reverse
  ${S.offline?`<div class="banner off">${I('wifioff',18)}<span>Kamu sedang offline. Catatanmu aman di HP.</span></div>`:''}
  ${S.syncing?`<div class="banner syn">${I('sync',18)}<span>Menyinkronkan ${S.syncN||''} transaksi…</span></div>`:''}
  ${!b?`<div class="card" style="margin-top:22px;text-align:center;padding:26px 20px;background:linear-gradient(#fff,#FFFBEA)"><div style="width:74px;height:74px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center"><span style="width:56px;height:56px;border-radius:50%;background:var(--pri);display:grid;place-items:center">${I('wallet',24)}</span></div><div class="ttl" style="margin-top:14px">Belum ada anggaran bulan ini</div><p class="sm" style="margin:6px 0 18px">Atur anggaran dulu supaya jatah harian dihitung otomatis.</p><button class="btn" data-a="go" data-v="budgetSet">Atur Anggaran</button></div>`:
- `<div class="bcard"><div class="row"><span class="sm" style="color:var(--t80);font-weight:600">Sisa anggaran November</span><span class="sp"></span><span class="badge">30 hari lagi</span></div>
+ `<div class="bcard"><div class="row"><span class="sm lbi" style="color:var(--t80);font-weight:600">Sisa anggaran November<button class="ib" data-a="terms" aria-label="Arti istilah">${I('info',15,2)}</button></span><span class="sp"></span><span class="badge">30 hari lagi</span></div>
   <div class="money" style="margin-top:14px">${rp(sisaAng())}</div>
   <div class="bar"><i style="width:${Math.min(100,spent()/b.total*100)}%"></i></div>
   <div class="row sm" style="color:var(--t80)"><span>Terpakai ${rp(spent())}</span><span class="sp"></span><span>dari ${rp(b.total)}</span></div>
-  <div class="two"><div class="mini"><span>Jatah harian</span><b>${rp(jatah())}</b></div>
-  ${over?`<div class="mini redb"><span>Lewat dari jatah</span><b>${rp(-sh)}</b></div>`:`<div class="mini dark"><span>Sisa hari ini</span><b>${rp(sh)}</b></div>`}</div>${DASAR(b)}</div>
-  ${S.tx.length?`<div style="text-align:right;margin-top:6px"><button class="lnk" style="display:inline;width:auto;height:auto;margin:0;font-size:13px;font-weight:500" data-a="go" data-v="summary">Lihat ringkasan</button></div>`:''}
+  <div class="two"><div class="mini"><span class="lbi">Jatah harian<button class="ib" data-a="terms" aria-label="Arti istilah">${I('info',15,2)}</button></span><b>${rp(jatah())}</b></div>
+  ${over?`<div class="mini redb"><span>Lewat dari jatah</span><b>${rp(-sh)}</b></div>`:`<div class="mini dark"><span>Sisa jatah hari ini</span><b>${rp(sh)}</b></div>`}</div>${DASAR(b)}</div>
+  ${S.tx.length?(()=>{const cs=catSum(),tot=spent(),top=cs[0];return `<button class="rtile" data-a="toSum" data-v="w" data-src="beranda"><span class="ico s">${I('chart',20,2.5)}</span><span class="sp"><div class="ttl">Ringkasan minggu ini</div><div class="cap">${top?`Paling banyak: ${CATS[top[0]].l} ${rp(top[1])} · ${Math.round(top[1]/tot*100)}%`:'Lihat ke mana uangmu minggu ini'}</div></span>${I('chev',20)}</button>`})():''}
   ${over?`<div class="banner over"><span class="dot">!</span><span>Jatah hari ini lewat ${rp(-sh)}. Tenang, jatah besok otomatis menyesuaikan.</span></div>`:''}`}
  ${b?`<div class="qa"><button data-a="quick"><span class="ico">${I('bolt',20)}</span>Catat cepat</button><button data-a="shot"><span class="ico">${I('scan',20)}</span>Screenshot</button></div>`:''}
  <div class="sech"><div class="h2">Riwayat hari ini</div><button data-a="go" data-v="hist">Lihat semua</button></div>
@@ -453,7 +461,7 @@ budgetSet:()=>{const edit=!!S.budget,a=S.d.amt||0,j=Math.floor(a/30/1000)*1000;
 
 budgetReady:()=>`<div class="scr nonav"><div class="hero" style="height:330px"></div>
  <div style="text-align:center;margin-top:44px"><div style="position:relative;width:150px;height:74px;margin:0 auto"><svg width="150" height="74" viewBox="0 0 150 74" style="position:absolute;inset:0" stroke="#768C3A" stroke-width="5" stroke-linecap="round"><path d="M8 24l22 10M8 54l22-8M142 24l-22 10M142 54l-22-8"/></svg><div style="position:absolute;left:43px;top:5px;width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center">${I('check',30,3)}</div></div><div class="h1" style="font-size:22px;margin-top:20px">Anggaranmu sudah siap</div><p class="sm">Mulai hari ini, Arusaku bantu jaga jatah harianmu.</p></div>
- <div class="bcard" style="margin-top:36px"><div class="row"><span class="sm" style="color:var(--t80);font-weight:600">Sisa anggaran November</span><span class="sp"></span><span class="badge">30 hari lagi</span></div><div class="money" style="margin-top:10px">${rp(sisaAng())}</div><div class="bar"><i style="width:0"></i></div><div class="row sm" style="color:var(--t80)"><span>Terpakai ${rp(spent())}</span><span class="sp"></span><span>dari ${rp((S.budget||{total:0}).total)}</span></div><div class="two"><div class="mini"><span>Jatah harian</span><b>${rp(jatah())}</b></div><div class="mini dark"><span>Sisa hari ini</span><b>${rp(sisaHari())}</b></div></div>${DASAR(S.budget||{total:0})}</div>
+ <div class="bcard" style="margin-top:36px"><div class="row"><span class="sm lbi" style="color:var(--t80);font-weight:600">Sisa anggaran November<button class="ib" data-a="terms" aria-label="Arti istilah">${I('info',15,2)}</button></span><span class="sp"></span><span class="badge">30 hari lagi</span></div><div class="money" style="margin-top:10px">${rp(sisaAng())}</div><div class="bar"><i style="width:0"></i></div><div class="row sm" style="color:var(--t80)"><span>Terpakai ${rp(spent())}</span><span class="sp"></span><span>dari ${rp((S.budget||{total:0}).total)}</span></div><div class="two"><div class="mini"><span class="lbi">Jatah harian<button class="ib" data-a="terms" aria-label="Arti istilah">${I('info',15,2)}</button></span><b>${rp(jatah())}</b></div><div class="mini dark"><span>Sisa jatah hari ini</span><b>${rp(sisaHari())}</b></div></div>${DASAR(S.budget||{total:0})}</div>
  </div><div class="foot"><button class="btn" data-a="go" data-v="widgetGuide">Lanjut Pasang Widget</button><p class="cap" style="text-align:center;margin:8px 0 0">Widget = pintasan catat di layar utama HP, tanpa buka aplikasi.</p><button class="lnk" data-a="go" data-v="home">Lewati dulu</button></div>`,
 
 widgetGuide:()=>`<div class="scr nonav">${TOP('Pasang widget')}
@@ -467,7 +475,7 @@ widgetDone:()=>`<div class="scr nonav"><div class="h1" style="font-size:20px;mar
  </div><div class="foot"><button class="btn" data-a="go" data-v="phone">Coba Catat Pertama</button><button class="lnk" data-a="goHome">Ke Beranda</button></div>`,
 
 phone:()=>`<div class="hs"><div class="sm" style="color:var(--t80)">Minggu</div><div class="h1" style="margin:0">1 November</div>
- ${S.d.saved?`<button class="wg" style="display:block;width:100%;text-align:left" data-a="openApp" aria-label="Buka Arusaku"><div class="row"><span class="wlogo">${I('wallet',14,2.5).replace('currentColor','#F9CC3A')}</span><span style="font-size:13px">Arusaku</span><span class="sp"></span><span style="text-align:right"><div class="cap">${sisaHari()<0?'Lewat jatah':'Sisa hari ini'}</div><b style="font-size:20px;color:${sisaHari()<0?'var(--bad)':'var(--ok)'}">${rp(Math.abs(sisaHari()))}</b></span></div>
+ ${S.d.saved?`<button class="wg" style="display:block;width:100%;text-align:left" data-a="openApp" aria-label="Buka Arusaku"><div class="row"><span class="wlogo">${I('wallet',14,2.5).replace('currentColor','#F9CC3A')}</span><span style="font-size:13px">Arusaku</span><span class="sp"></span><span style="text-align:right"><div class="cap">${sisaHari()<0?'Lewat jatah':'Sisa jatah hari ini'}</div><b style="font-size:20px;color:${sisaHari()<0?'var(--bad)':'var(--ok)'}">${rp(Math.abs(sisaHari()))}</b></span></div>
  <div class="wsv"><span style="position:relative;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex:none">${I('check',20,3)}</span><span><b style="font-size:16px">Tersimpan</b><div class="sm" style="margin:0">${CATS[S.d.lastCat].l} · -${rp(S.d.lastAmt)}</div></span></div>
  <div class="cap" style="text-align:center;margin-top:10px">${sisaHari()<0?'Jatah hari ini terlewat · Ketuk untuk buka':'Ketuk untuk buka Arusaku'}</div></button>`:`<div class="wg">${WIDGET()}</div>`}
  <div class="apps">${['Pesan','Kamera','Peta','Musik','Jam','Foto','Catatan','Kalender'].map((a,i)=>`<div><i class="${i%3===1?'d':''}"></i>${a}</div>`).join('')}</div>
@@ -493,7 +501,7 @@ hist:()=>{const srch=S.arg==='search',q=S.q.trim().toLowerCase(),list=S.tx.slice
  ${q?(list.length?`<div class="list">${list.map(TXE).join('')}</div>`:`<div class="card" style="text-align:center;padding:30px 20px"><div style="width:58px;height:58px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center">${I('search',26)}</div><div class="ttl" style="margin-top:12px">Tidak ada yang cocok</div><p class="sm" style="margin:6px 0 0">Coba kata lain.</p></div>`):''}</div>`;
  return `<div class="scr"><div class="hero" style="height:120px"></div><div class="row" style="margin-top:6px"><div class="h1" style="margin:0">Riwayat</div><span class="sp"></span>${S.tx.length?`<button data-a="toggleSearch" aria-label="Cari" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--t20);display:grid;place-items:center">${I('search',20)}</button>`:'<span style="height:44px"></span>'}</div>
  <div class="tabs">${[['hari','Hari ini'],['minggu','Minggu ini'],['bulan','Bulan ini']].map(([k,l])=>`<button class="${S.ht===k?'on':''}" data-a="ht" data-v="${k}">${l}</button>`).join('')}</div>
- ${S.tx.length&&S.budget?`<div style="background:var(--grad);border:1.5px solid var(--orange);border-radius:20px;padding:16px 20px;margin-top:16px"><div class="row"><span class="sm" style="color:var(--t80)">Pengeluaran ${lab}</span><span class="sp"></span><span class="sm" style="color:var(--t80)">${S.tx.length} transaksi</span></div><div class="row" style="margin-top:2px"><b style="font-size:20px">-${rp(sp)}</b><span class="sp"></span><span class="sm" style="color:${lim-sp<0?'var(--bad)':'var(--t80)'}">${lim-sp<0?'Lewat '+rp(sp-lim):'Sisa '+rp(lim-sp)}</span></div><div class="bar g ${lim-sp<0?'r':''}" style="margin:12px 0 0"><i style="width:${Math.min(100,sp/lim*100)}%"></i></div></div>`:''}
+ ${S.tx.length&&S.budget?`<div style="background:var(--grad);border:1.5px solid var(--orange);border-radius:20px;padding:16px 20px;margin-top:16px"><div class="row"><span class="sm" style="color:var(--t80)">Pengeluaran ${lab}</span><span class="sp"></span><span class="sm" style="color:var(--t80)">${S.tx.length} transaksi</span></div><div class="row" style="margin-top:2px"><b style="font-size:20px">-${rp(sp)}</b><span class="sp"></span><span class="sm" style="color:${lim-sp<0?'var(--bad)':'var(--t80)'}">${lim-sp<0?'Lewat '+rp(sp-lim):'Sisa '+rp(lim-sp)}</span></div><div class="bar g ${lim-sp<0?'r':''}" style="margin:12px 0 0"><i style="width:${Math.min(100,sp/lim*100)}%"></i></div>${S.ht!=='hari'?`<button class="lnkr" data-a="toSum" data-v="${S.ht==='minggu'?'w':'m'}" data-src="riwayat">Lihat per kategori ›</button>`:''}</div>`:''}
  ${S.tx.some(t=>t.auto)?`<div class="info" style="margin-top:12px;border-color:var(--sec);background:#FFFDF0">${I('spark',20)}<span>Kategori diisi otomatis dari nama penerima.</span></div>`:''}
  ${list.length?`<div class="ttl" style="margin:20px 0 0;font-weight:500">${S.ht==='hari'?'Hari ini':'Minggu, 1 November'}</div><p class="sm" style="margin:10px 0 14px;color:var(--t80)">${S.tx.some(t=>t.auto)?'Ketuk transaksi untuk mengubah kategorinya.':'Ketuk transaksi untuk mengubah atau menghapus.'}</p><div class="list">${list.map(TXE).join('')}</div>`:`<div style="text-align:center;padding:80px 10px 0"><div style="width:96px;height:96px;border-radius:50%;background:var(--grad);margin:0 auto;display:grid;place-items:center"><span style="width:72px;height:72px;border-radius:50%;background:var(--pri);display:grid;place-items:center;box-shadow:0 0 0 6px #FFF3BD">${I('wallet',30)}</span></div><div class="h2" style="margin-top:22px">Belum ada transaksi</div><p class="body" style="margin:6px 20px 22px;color:var(--t60)">Catat pengeluaran pertamamu lewat widget atau screenshot. Nanti muncul di sini.</p><button class="btn" data-a="add">Catat Pengeluaran</button></div>`}
  </div>${NAV('hist')}`},
@@ -540,7 +548,7 @@ notif:()=>{const n=S.notif,blocked=n.perm==='no',on=k=>!blocked&&n[k];return `<d
  ${blocked?`<div class="card" style="margin-top:4px"><div class="ttl">Notifikasi belum diizinkan</div><div class="sm">Aktifkan di Pengaturan HP supaya pengingat dan peringatan jatah bisa masuk.</div></div>`:''}
  <div style="${blocked?'pointer-events:none':''}">
  <div class="card" style="margin-top:14px"><div class="row"><span class="sp"><div class="ttl">Pengingat catat harian</div><div class="sm">Pengingat tiap hari agar kamu ingat mengecek pengeluaran.</div></span><button class="tog ${on('daily')?'on':''}" data-a="nt" data-v="daily" aria-label="Pengingat harian"></button></div>
- <div class="row" style="margin-top:14px"><span class="body">Jam pengingat</span><span class="sp"></span><button class="pill" data-a="nHour">${n.hour} ${I('chev',14)}</button></div></div>
+ ${(()=>{const ex=n.extra||[];return `<div class="row" style="margin-top:14px"><span class="body">${ex.length?'Jam pengingat 1':'Jam pengingat'}</span><span class="sp"></span><button class="pill" data-a="nHour" data-v="0">${n.hour} ${I('chev',14)}</button>${ex.length?'<span class="xb" aria-hidden="true"></span>':''}</div>`+ex.map((h,i)=>`<div class="row" style="margin-top:10px"><span class="body">Jam pengingat ${i+2}</span><span class="sp"></span><button class="pill" data-a="nHour" data-v="${i+1}">${h} ${I('chev',14)}</button><button class="xb" data-a="delHour" data-v="${i}" aria-label="Hapus jam pengingat ${i+2}">${I('x',16)}</button></div>`).join('')+(1+ex.length<3?`<button class="lnkr" style="margin-left:0;padding-top:12px" data-a="addHour">+ Tambah jam</button>`:'')})()}</div>
  <div class="card" style="margin-top:14px"><div class="row"><span class="sp"><div class="ttl">Peringatan jatah</div><div class="sm">Sebelum jatah harian atau mingguanmu terlewat.</div></span><button class="tog ${on('warn')?'on':''}" data-a="nt" data-v="warn" aria-label="Peringatan jatah"></button></div>
  <div class="row" style="margin-top:14px"><span class="body">Ingatkan saat terpakai</span><span class="sp"></span><button class="pill" data-a="nPct">${n.pct}% ${I('chev',14)}</button></div></div>
  <div class="card" style="margin-top:14px"><div class="row"><span class="sp"><div class="ttl">Ringkasan mingguan</div><div class="sm">Rangkuman pengeluaranmu tiap akhir minggu.</div></span><button class="tog ${on('weekly')?'on':''}" data-a="nt" data-v="weekly" aria-label="Ringkasan mingguan"></button></div></div>
@@ -554,7 +562,7 @@ ssPrivacy:()=>`<div class="scr nonav"><div class="hero" style="height:250px"></d
 galDenied:()=>`<div class="scr nonav"><button class="back" data-a="goHome" aria-label="Tutup">${I('x')}</button>
  <div style="text-align:center;margin-top:50px">${BADGE('lock','y')}<div class="h1" style="font-size:22px;margin-top:14px">Akses galeri belum diizinkan</div><p class="body" style="color:var(--t60)">Tanpa akses galeri, Arusaku belum bisa membaca screenshot. Kamu tetap bisa catat manual atau lewat widget.</p></div>
  <div class="card row" style="margin-top:14px;padding:14px 16px;gap:12px">${I('shield',20)}<span class="sm" style="margin:0;color:var(--t80)">Kamu yang pegang kendali. Izin bisa diubah kapan saja di pengaturan HP.</span></div></div>
- <div class="foot"><button class="btn" data-a="grantGal2">Buka Pengaturan</button><button class="lnk" data-a="quick">Catat Manual Saja</button></div>`,
+ <div class="foot"><button class="btn" data-a="grantGal2">Buka Pengaturan</button><button class="lnk" data-a="quick">Catat Manual</button></div>`,
 
 ssPick:()=>{const sel=S.d.pick;return `<div class="scr nonav"><div class="hero" style="height:250px;border-radius:0"></div>${TOP('Pilih screenshot')}
  <p class="body">Pilih bukti pembayaran dari m-banking, e-wallet, atau QRIS.</p>
@@ -572,7 +580,8 @@ ssResult:()=>{const d=S.d,chk=d.check,errN=chk&&!d.name.trim(),warnD=chk&&d.date
  return `<div class="scr nonav"><div class="hero" style="height:250px;border-radius:0"></div>${TOP('Cek hasil bacaan')}
  <p class="body" style="color:var(--t60)">${chk?'Sebagian data kurang jelas terbaca. Lengkapi dulu sebelum disimpan.':'Cek dulu sebelum disimpan.'}</p>
  <div class="card row" style="padding:14px"><span style="width:46px;height:60px;border:1.5px solid var(--t20);border-radius:8px;padding:6px"><s style="display:block;height:4px;background:#B9C79A;border-radius:2px;width:60%"></s><s style="display:block;height:6px;background:#5B574C;border-radius:2px;margin-top:4px"></s><s style="display:block;height:3px;background:#E7E6E2;margin-top:5px"></s><s style="display:block;height:3px;background:#E7E6E2;margin-top:4px"></s></span><span class="sp"><b>${esc(d.title)}</b><div class="cap">Dibaca di HP-mu</div></span><span class="tag ${chk?'y':'g'}" style="${chk?'':'background:#E6EDD3;color:var(--ok)'}">${I(chk?'warn':'check',13,2.5)}${chk?'Perlu dicek':'Terbaca'}</span></div>
- <label class="lbl" for="rAmt">Nominal</label><input id="rAmt" class="inp" readonly value="${fmtIn(d.amt)}">
+ <button class="lnkr" data-a="gantiSS">Ganti screenshot</button>
+ <label class="lbl" for="rAmt" style="margin-top:8px">Nominal</label><input id="rAmt" class="inp" readonly value="${fmtIn(d.amt)}">
  <label class="lbl" for="rName">Penerima</label><input id="rName" class="inp ${errN?'err':''}" readonly placeholder="Isi nama penerima" value="${esc(d.name)}">${errN?'<div class="errt">Nama penerima belum terbaca</div>':''}
  <label class="lbl" for="rDate">Tanggal &amp; jam</label><input id="rDate" class="inp ${warnD?'warn':''}" readonly value="${esc(d.date)}">${warnD?`<div class="warnt">${I('warn',14)} Tanggal ini belum terjadi. Cek lagi ya.</div>`:''}
  <label class="lbl">Kategori</label>${CHIPS(d.cat)}
@@ -598,7 +607,7 @@ ssMulti:()=>{const it=S.d.items,sel=it.filter(x=>x.on),tot=sel.reduce((a,x)=>a+x
 ssFail:()=>{const un=S.arg==='format';return `<div class="scr nonav"><button class="back" data-a="cancelSS" aria-label="Tutup">${I('x')}</button>
  <div style="text-align:center;margin-top:44px">${un?BADGE('img','y'):BADGE('filex','r')}
  <div class="h1" style="font-size:22px;margin-top:14px">${un?'Format ini belum didukung':'Screenshot belum bisa dibaca'}</div>
- <p class="body" style="color:var(--t60)">${un?'Arusaku baru bisa membaca screenshot pembayaran digital. Foto struk kertas atau dokumen lain belum bisa dibaca.':'Gambarnya kurang jelas atau terpotong, jadi nominalnya belum kebaca. Coba screenshot lain, atau catat manual aja.'}</p></div>
+ <p class="body" style="color:var(--t60)">${un?'Arusaku baru bisa membaca screenshot pembayaran digital. Foto struk kertas atau dokumen lain belum bisa dibaca.':'Gambarnya kurang jelas atau terpotong, jadi nominalnya belum kebaca. Coba screenshot lain, atau catat manual.'}</p></div>
  ${un?`<div class="card" style="margin-top:8px;padding:14px 16px"><div class="cap">Yang bisa dibaca</div><div class="okchips">${['m-banking','e-wallet','QRIS'].map(t=>`<span>${I('check',14,2.5)}${t}</span>`).join('')}</div></div>`:`<div class="info" style="margin-top:8px;flex-direction:column;gap:6px;border-color:var(--sec)">${['Pastikan nominal dan nama penerima kelihatan.','Hindari gambar yang buram atau terpotong.'].map(t=>`<span class="row" style="gap:8px">${I('check',16)}${t}</span>`).join('')}</div>`}</div>
  <div class="foot"><button class="btn" data-a="shotAgain">Pilih Screenshot Lain</button><button class="lnk" data-a="quickR">Catat Manual</button></div>`},
 
@@ -642,7 +651,7 @@ analysis:()=>`<div class="scr nonav">${TOP('Analisis Lanjutan')}
 lock:()=>''
 };
 
-function WIDGET(stat){const d=stat?{}:S.d,ok=d.amt&&d.cat;return `<div class="row"><span class="wlogo">${I('wallet',14,2.5).replace('currentColor','#F9CC3A')}</span><span style="font-size:13px">Arusaku</span><span class="sp"></span><span style="text-align:right"><div class="cap">${S.budget&&sisaHari()<0?'Lewat jatah':'Sisa hari ini'}</div><b style="font-size:20px;color:${sisaHari()<0?'var(--bad)':'var(--ok)'}">${rp(S.budget?Math.abs(sisaHari()):66000)}</b></span></div>
+function WIDGET(stat){const d=stat?{}:S.d,ok=d.amt&&d.cat;return `<div class="row"><span class="wlogo">${I('wallet',14,2.5).replace('currentColor','#F9CC3A')}</span><span style="font-size:13px">Arusaku</span><span class="sp"></span><span style="text-align:right"><div class="cap">${S.budget&&sisaHari()<0?'Lewat jatah':'Sisa jatah hari ini'}</div><b style="font-size:20px;color:${sisaHari()<0?'var(--bad)':'var(--ok)'}">${rp(S.budget?Math.abs(sisaHari()):66000)}</b></span></div>
  ${stat?`<div class="inp" style="margin-top:10px;height:46px;color:var(--t40)"><b style="color:var(--t60);margin-right:8px">Rp</b>Nominal</div>`:`<label class="inp" style="margin-top:10px;height:50px;padding:0 14px"><b style="color:var(--t60);margin-right:8px">Rp</b><input id="wAmt" inputmode="numeric" placeholder="Nominal" data-m="wamt" value="${d.amt?d.amt.toLocaleString('id-ID'):''}" style="border:0;outline:0;font-size:18px;font-weight:600;width:100%;background:none" autocomplete="off"></label>`}
  <div class="cats">${Object.entries(CATS).map(([k,c])=>`<button class="${d.cat===k?'on':''}" ${stat?'':`data-a="wcat" data-v="${k}"`}>${I(k,20)}${c.l}</button>`).join('')}</div>
  <button class="btn" id="wSave" style="height:44px" ${stat||!ok?'disabled':''} data-a="wSave">Simpan</button>`}
@@ -672,7 +681,9 @@ function OVL(){const o=S.ov;if(!o)return'';
  if(o==='notifPerm')return `<div class="ovl"></div><div class="dlg sys" style="text-align:center"><div style="padding:0 18px 16px"><b style="font-size:16px">“Arusaku” Ingin Mengirimi Notifikasi</b><p style="font-size:13px;margin:8px 0 0">Pengingat catat dan peringatan jatah akan muncul sebagai notifikasi.</p></div><button class="sysb" data-a="notifRes" data-v="ok">Izinkan</button><button class="sysb" data-a="notifRes" data-v="no">Jangan Izinkan</button></div>`;
  if(o==='del'){const t=S.tx.find(x=>x.id===S.arg);return `<div class="ovl" data-a="close"></div><div class="dlg"><div style="width:56px;height:56px;border-radius:50%;background:#FBE3DD;color:var(--bad);display:grid;place-items:center;margin:0 auto">${I('trash',24)}</div><div class="h2" style="margin-top:14px">Hapus transaksi ${esc(t?t.name:'')}?</div><p class="sm" style="font-size:15px;line-height:22px">${rp(t?t.amt:0)} akan hilang dari riwayat dan sisa anggaranmu dihitung ulang.</p><button class="btn red" data-a="doDel">Hapus</button><button class="btn out" style="margin-top:10px" data-a="close">Batal</button></div>`}
  if(o==='wipe')return `<div class="ovl" data-a="close"></div><div class="dlg"><div style="width:56px;height:56px;border-radius:50%;background:#FBE3DD;color:var(--bad);display:grid;place-items:center;margin:0 auto">${I('trash',24)}</div><div class="h2" style="margin-top:14px">Hapus semua data?</div><p class="sm" style="font-size:15px;line-height:22px">Anggaran dan seluruh transaksi di HP ini akan dihapus permanen.</p><button class="btn red" data-a="doWipe">Hapus Semua</button><button class="btn out" style="margin-top:10px" data-a="close">Batal</button></div>`;
- if(o==='hour'||o==='pct'){const opts=o==='hour'?['18.00','19.00','20.00','21.00','22.00']:[50,70,80,90];return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="h2">${o==='hour'?'Jam pengingat':'Ingatkan saat terpakai'}</div>${opts.map(v=>`<button class="opt" data-a="setN" data-v="${v}" style="padding:12px 16px"><b>${v}${o==='pct'?'%':''}</b><span class="sp"></span>${(o==='hour'?S.notif.hour:S.notif.pct)==v?I('check',20,3):''}</button>`).join('')}</div>`}
+ if(o==='hour'){const idx=S.hourIdx||0,cur=idx?(S.notif.extra||[])[idx-1]:S.notif.hour,opts=['07.00','09.00','12.00','13.00','15.00','17.00','18.00','19.00','20.00','21.00','22.00','23.00'];return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="h2">${(S.notif.extra||[]).length?'Jam pengingat '+(idx+1):'Jam pengingat'}</div><div class="hgrid">${opts.map(v=>`<button class="${cur===v?'on':''}" data-a="setN" data-v="${v}">${v}</button>`).join('')}</div></div>`}
+ if(o==='pct'){const opts=[50,70,80,90];return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="h2">Ingatkan saat terpakai</div>${opts.map(v=>`<button class="opt" data-a="setN" data-v="${v}" style="padding:12px 16px"><b>${v}%</b><span class="sp"></span>${S.notif.pct==v?I('check',20,3):''}</button>`).join('')}</div>`}
+ if(o==='terms')return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="h2">Arti angka di Beranda</div>${[['Sisa anggaran','Anggaran bulan ini dikurangi semua pengeluaran yang sudah dicatat.'],['Jatah harian','Sisa anggaran dibagi sisa hari, dihitung ulang tiap pagi.'],['Sisa jatah hari ini','Jatah harian dikurangi pengeluaran hari ini.']].map(r=>`<div class="term"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}<button class="btn" style="margin-top:22px" data-a="close">Mengerti</button></div>`;
  if(o==='bankPerm')return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="h2">Izinkan baca mutasi?</div><p class="sm" style="font-size:14px;margin-top:4px">Biar pengeluaran dari akun ${esc(S.d.bank)} bisa tercatat otomatis.</p>${['Hanya membaca mutasi. Arusaku tidak bisa transfer atau ubah saldo.','Nomor rekening tidak disimpan.','Bisa kamu hentikan kapan saja.'].map(t=>`<div class="chk"><i>${I('check',13,3)}</i><span>${t}</span></div>`).join('')}<button class="btn" style="margin-top:22px" data-a="bankOk">Izinkan</button><button class="btn out" style="margin-top:10px" data-a="close">Batal</button></div>`;
  if(o==='cat'){const t=S.tx.find(x=>x.id===S.d.id);if(!t)return'';const g=t.guess||t.cat;return `<div class="ovl" data-a="close"></div><div class="sheet"><div class="grab"></div><div class="row"><div class="h2">Ubah kategori</div><span class="sp"></span><button data-a="close" aria-label="Tutup" style="width:34px;height:34px;border-radius:50%;background:#F1F0EC;display:grid;place-items:center">${I('x',18)}</button></div>
   <div class="row" style="background:#F4F3EF;border-radius:16px;padding:12px 14px;margin-top:14px"><span class="sp"><b>${esc(t.name)}</b><div class="cap">Hari ini · ${esc(t.time)}</div></span><b>-${rp(t.amt)}</b></div>
@@ -761,8 +772,13 @@ const A={
  toggleSearch:()=>{S.arg=S.arg==='search'?null:'search';S.q='';render();const e=$('#qIn');e&&e.focus();if(S.arg)emit('search_open')},
  sum:v=>{S.sumTab=v;render()},
  nt:v=>{S.notif[v]=!S.notif[v];save();emit('notif_toggle',{[v]:S.notif[v]});render()},
- nHour:()=>{S.ov='hour';render()},nPct:()=>{S.ov='pct';render()},
- setN:v=>{if(S.ov==='hour')S.notif.hour=v;else S.notif.pct=+v;S.ov=null;save();render()},
+ nHour:v=>{S.hourIdx=+v||0;S.ov='hour';render()},nPct:()=>{S.ov='pct';render()},
+ setN:v=>{if(S.ov==='hour'){const i=S.hourIdx||0;if(i){S.notif.extra[i-1]=v}else S.notif.hour=v;emit('notif_hour',{idx:i+1,hour:v})}else S.notif.pct=+v;S.ov=null;save();render()},
+ addHour:()=>{const n=S.notif;n.extra=n.extra||[];if(1+n.extra.length>=3)return;const used=[n.hour,...n.extra],h=['13.00','17.00','09.00','12.00','21.00'].find(x=>!used.includes(x))||'13.00';n.extra.push(h);emit('notif_add_hour',{n:1+n.extra.length,hour:h});save();render()},
+ delHour:v=>{const n=S.notif;n.extra=(n.extra||[]).filter((_,i)=>i!==+v);emit('notif_del_hour',{n:1+n.extra.length});save();render()},
+ terms:()=>{S.ov='terms';emit('info_istilah',SCR_NAMES[S.scr]||S.scr);render()},
+ toSum:(v,el)=>{S.sumTab=v;emit('ringkasan_dari',el.dataset.src);go('summary')},
+ gantiSS:()=>{const k=S.d.src;emit('ss_ganti',k);S.hist=[];S.scr='home';S.d={pick:k};go('ssPick')},
  notifRes:v=>{S.notif.perm=v;S.ov=null;save();emit('notif_perm',v);render()},
  notifGrant:()=>{S.notif.perm='ok';save();toast('Notifikasi diizinkan');render()},
  notifSample:()=>{S.lockOpen=true;S.lockMode=null;emit('notif_sample');render()},
@@ -799,7 +815,7 @@ const TASKS=[
  {id:'T3',t:'Catat dari screenshot',d:'Kamu baru bayar Gojek Rp18.000 pakai e-wallet. Catat dari screenshot bukti bayarnya.',pre:'budget',ev:['tx_ss_single'],q:['Apakah kamu merasa perlu mengecek hasil bacaan sebelum menyimpan? Apakah layarnya memudahkan pengecekan itu?','Apa ada yang membuatmu khawatir soal privasi saat mengunggah screenshot m-banking atau e-wallet? Apakah informasi di aplikasi sudah membuatmu tenang?','Kalau nominalnya salah terbaca, apa yang akan kamu lakukan?'],opt:'Opsional – saat layar gagal ditampilkan: Menurutmu, apa yang sedang terjadi? Apa yang akan kamu lakukan setelah ini?'},
  {id:'T4',t:'Catat beberapa sekaligus',d:'Dari screenshot mutasi m-banking, simpan semua transaksi yang belum tercatat.',pre:'some',ev:['tx_ss_multi'],q:['Apakah kamu sadar ada transaksi yang sudah pernah tercatat? Bagaimana kamu tahu?','Apakah mudah memilih transaksi mana yang mau disimpan?']},
  {id:'T5',t:'Cek sisa jatah',d:'Berapa sisa jatahmu hari ini, dan berapa sisa anggaran bulan ini? Sebutkan ke fasilitator.',pre:'four',ev:[],q:['Di mana kamu menemukan angka itu? Apakah langsung terlihat?','Apa bedanya jatah hari ini dan sisa anggaran bulan ini menurutmu?']},
- {id:'T6',t:'Perbaiki transaksi',d:'Ada transaksi yang kategorinya salah. Ubah kategorinya, lalu hapus satu transaksi lain.',pre:'four',start:'hist',ev:['tx_delete'],q:['Apakah informasi di riwayat sudah cukup untuk mengenali setiap transaksi?','Apakah kategori otomatis yang muncul sudah sesuai? Seberapa mudah mengubah dan menghapusnya?']},
+ {id:'T6',t:'Perbaiki transaksi',d:'Parkir Kampus seharusnya masuk kategori Lainnya, bukan Transport. Ubah kategorinya, lalu hapus transaksi Kopi Kenangan.',pre:'four',start:'hist',ev:['tx_delete'],q:['Apakah informasi di riwayat sudah cukup untuk mengenali setiap transaksi?','Apakah kategori otomatis yang muncul sudah sesuai? Seberapa mudah mengubah dan menghapusnya?']},
  {id:'T7',t:'Atur pengingat',d:'Nyalakan pengingat catat harian jam 21.00, lalu kirim contoh notifikasi.',pre:'four',ev:['notif_sample'],q:['Apa yang kamu rasakan saat melihat notifikasinya: terbantu, atau malah terganggu?','Seberapa sering kamu ingin menerima pengingat atau notifikasi?']},
  {id:'T8',t:'Baca ringkasan',d:'Cari tahu ke kategori apa uangmu paling banyak keluar minggu ini.',pre:'four',ev:[],q:['Apakah ringkasannya mudah dibaca?','Apakah ringkasannya membantumu memutuskan pengeluaran ke depan?']},
 ];
@@ -808,8 +824,8 @@ const OPENQ=['Bagian mana yang paling membantumu? Kenapa?','Bagian mana yang pal
 const PMF=['Sangat kecewa','Agak kecewa','Biasa saja'];
 
 const RBASE=()=>({user:{name:''},bg:['','','',''],tasks:{},lik:[0,0,0,0],open:['','','','','',''],pmf:'',log:[],logs:[],taps:0,started:new Date().toLocaleString('id-ID')});
-let R=Object.assign(RBASE(),ld('aru_uat2',{}));
-const saveR=()=>sv('aru_uat2',R);
+let R=Object.assign(RBASE(),ld('aru_uat3',{}));
+const saveR=()=>sv('aru_uat3',R);
 let running=null;
 const TK=id=>R.tasks[id]||(R.tasks[id]={a:[],scale:0,opt:''});
 
